@@ -389,6 +389,25 @@ describe("VirtualMotionDevice", () => {
       expect(device.values.get("alarm_config")).toBe(false);
     });
 
+    test("a source without a value after a restart is read again soon, not treated as off", async () => {
+      const light = createTarget("light", null);
+      const device = await startDevice({ targets: { light }, motion: true, settings: { mode: "follow" } });
+      expect(device.motionHistory).toEqual([]);
+      expect(device.values.get("alarm_config")).toBe(true);
+
+      light.capabilitiesObj.onoff = { value: true, lastUpdated: new Date(Date.now()) };
+      await jest.advanceTimersByTimeAsync(30 * 1000);
+      expect(device.motionHistory).toEqual([]);
+      expect(device.values.get("alarm_config")).toBe(false);
+    });
+
+    test("the first value of such a source is received at once", async () => {
+      const light = createTarget("light", null);
+      const device = await startDevice({ targets: { light }, motion: true, settings: { mode: "follow" } });
+      await light.emitValue(false);
+      expect(device.motionHistory).toEqual([false]);
+    });
+
     test("a missed realtime event is picked up by the periodic refresh", async () => {
       const light = createTarget("light", false);
       const device = await startDevice({ targets: { light } });

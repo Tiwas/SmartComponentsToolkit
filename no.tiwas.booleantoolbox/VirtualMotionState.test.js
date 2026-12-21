@@ -125,6 +125,15 @@ describe("VirtualMotionState", () => {
       expect(state.isActive()).toBe(false);
     });
 
+    test("an unknown value keeps the last known value", () => {
+      const { state } = createState({ mode: "follow" });
+      state.setSource("light", null, 1);
+      expect(state.isSettled()).toBe(false);
+      state.setSource("light", true, 2);
+      state.setSource("light", null, 3);
+      expect(state.isActive()).toBe(true);
+    });
+
     test("an answer without a time cannot undo a newer event", () => {
       const { state } = createState({ mode: "follow" });
       state.setSource("light", false, 0);

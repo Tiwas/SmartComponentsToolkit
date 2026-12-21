@@ -14,19 +14,20 @@
 - v1.10.39 was published to Test in November without being committed. Its changes are committed separately before this work.
 
 ### Independent code review
-- Eight findings, all confirmed against the code, each with a test that failed first:
+- Nine findings, all confirmed against the code, each with a test that failed first:
   - Follow mode could keep the motion on when another followed device could not be read. The startup protection now ends as soon as something has made the device active, and after 10 minutes at the latest.
   - Settings with an invalid time were accepted, and a busy Homey could leave the running mode different from the saved one.
   - A failed name lookup (`ENOTFOUND`) was treated as a deleted device.
   - *End now* could keep applying after its sources had been replaced in repair. The suggested fix would also have cleared it on every restart, so that case is kept.
   - An API answer without a time could undo a newer realtime event.
+  - The review of the pull request found one more: a followed device without a value right after a restart was treated as deleted, which could end the motion. It now keeps its last value and is read again after 30 seconds.
   - A deleted source was noticed after up to 5 minutes, a failed update delayed a short countdown, and capabilities that cannot be read were offered during pairing.
 
 ### Findings
 - Homey CLI 4.0.5 could no longer start `homey app run --remote` ("A homey delegation token must be bound to one Homey"). CLI versions after it need Node 22 or 24. CLI 4.6.4 on Node 24 works.
 
 ### Verification
-- All 536 Jest tests in 27 suites pass on Node 20 and Node 24. Homey validates the package at level `publish`, and the bundle is 918 files and 8.34 MB.
+- All 539 Jest tests in 27 suites pass on Node 20 and Node 24. Homey validates the package at level `publish`, and the bundle is 918 files and 8.34 MB.
 - Tested on the user's Homey with the development build: pairing listed 72 followable devices and rejected an invalid time. Turning a followed device on made the zone active, and it became inactive by itself after two minutes. The card with 5 seconds, *Hold active*, *End now*, follow mode and changed settings worked, and times of 0 and 25 hours were rejected. All 12 devices of the app were available after the restart.
 - The pairing and repair page was tested in a browser with simulated data. Repair was not run on the Homey, and Composite Devices that were added earlier with the removed icon could not be checked, because the user has none.
 

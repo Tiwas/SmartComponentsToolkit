@@ -101,12 +101,10 @@ module.exports = class VirtualMotionDevice extends Homey.Device {
         if (!capability) {
           throw Object.assign(new Error("Device or capability not found"), { statusCode: 404 });
         }
-        this.state.setSource(
-          key,
-          VirtualMotionState.isSourceActive(source.capabilityId, capability.value),
-          this.toTimestamp(capability.lastUpdated),
-        );
+        const active = VirtualMotionState.isSourceActive(source.capabilityId, capability.value);
+        this.state.setSource(key, active, this.toTimestamp(capability.lastUpdated));
         this.addSourceListener(source, targetDevice);
+        if (active === null) throw new Error("The value is not known yet");
       } catch (error) {
         if (!isCurrent()) return;
         // Homey answers "Not Found". ENOTFOUND is a failed name lookup.

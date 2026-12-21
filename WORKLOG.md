@@ -32,8 +32,13 @@
 ### Verification
 - All 560 Jest tests in 27 suites pass. Homey validates the package at level `publish`, and the bundle is 918 files and 8.35 MB.
 - Tested on the user's Homey with the development build: pairing listed 72 followable devices and rejected an invalid time. Turning a followed device on made the zone active, and it became inactive by itself after two minutes. The card with 5 seconds, *Hold active*, *End now*, follow mode and changed settings worked, and times of 0 and 25 hours were rejected. All 12 devices of the app were available after the restart.
+- The restart setting was tested on the Homey with a simulated new boot id: *On* made the zone active for exactly the configured minute, and *Off* ended a hold. Homey itself was not restarted.
 - Repair was also run on the Homey: a followed device was added and removed again. The page itself was tested in a browser with simulated data.
 - Composite Devices that were added earlier with the removed icon could not be checked, because the user has none.
+
+### Release
+- v1.10.40 was uploaded as build 69 (918 files) and moved to Test. The public Apps API reports test v1.10.40 and live v1.10.38. It was not submitted for certification.
+- Installed on the user's Homey: the app is running and all 12 devices are available. A hold stayed active through the installation although the restart setting was *Off*, so an update does not count as a restart.
 
 ## 2026-12-21 — Investigation: activating a zone from Flows or other devices
 

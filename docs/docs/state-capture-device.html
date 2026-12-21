@@ -231,6 +231,7 @@ THEN: Push current state
 THEN: Set all lights to 100%
 THEN: Pop state (restore previous) [Homey Flow delay: 5 minutes]</pre>
                     </div>
+                    <p class="text-gray-600 mt-2 text-sm">For motion lighting, push only when the first motion event starts the temporary scene, and pop once when the motion period ends. If several sensors or Flows can start the scene, use <strong>Stack is empty</strong> to prevent repeated pushes; one Pop restores only the most recently pushed state.</p>
                 </div>
 
                 <div class="border-l-4 border-blue-500 pl-4">
@@ -331,6 +332,10 @@ THEN: Apply captured state "[[scene_name]]"</pre>
                     </div>
                     <p class="text-gray-700 text-xs">Check if a named state has been captured.</p>
                 </div>
+            </div>
+            <div class="tip-box mt-4">
+                <p class="font-semibold text-blue-700 mb-1">Colour lights</p>
+                <p class="text-blue-800 text-sm">When both colour temperature and hue/saturation are selected, new captures also remember which mode was active. Colour and brightness are applied separately, so you may still see a brief transition as the settings are restored. Capture a fresh snapshot to test the corrected behaviour.</p>
             </div>
         </div>
 

@@ -188,6 +188,21 @@ class CapturedStateManager {
                         }
                     }
                 }
+
+                // A colour light keeps values for both colour temperature and
+                // hue/saturation, even though only one mode is active. Preserve
+                // that mode as capture context when both kinds are selected so
+                // restore does not replay stale values from the inactive mode.
+                const selectedCapabilities = item.capabilities || [];
+                const capturesTemperature = selectedCapabilities.includes('light_temperature');
+                const capturesColor = selectedCapabilities.includes('light_hue')
+                    || selectedCapabilities.includes('light_saturation');
+                const lightMode = apiDevice.capabilitiesObj?.light_mode?.value;
+                if (capturesTemperature && capturesColor
+                    && !selectedCapabilities.includes('light_mode')
+                    && lightMode !== undefined && lightMode !== null) {
+                    values[item.device_id].light_mode = lightMode;
+                }
             } catch (e) {
                 errors.push({
                     device_id: item.device_id,

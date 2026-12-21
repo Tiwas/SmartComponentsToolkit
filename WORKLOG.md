@@ -1,5 +1,44 @@
 # Worklog
 
+## 2026-11-28 — Front Garden motion Flow retest
+
+- Recreated the shown named-state path using the real Flow card handlers, in-memory storage and a simulated colour light. The previous code restored the wrong mode for a temperature snapshot. v1.10.39 restored both temperature and colour snapshots with their saved brightness, then Delete removed `Movement`.
+- The screenshot routes the running-timer branch to Apply and Delete, and the stopped-timer branch to Turn All Lights off. In the simulation the latter left any pending snapshot in storage. A second Capture before Apply overwrote the prior snapshot, as expected for a named state.
+- The bright-scene card is cropped out of the screenshot. The test used a simulated scene change after Capture and did not run on the user's Homey.
+
+## 2026-11-28 — Test v1.10.39 released
+
+- Bumped the Homey and npm package versions and added English and Norwegian release notes for the State Capture Device colour-mode fix. The notes explain that colour and brightness are applied separately and a brief transition can still be visible.
+- All 430 Jest tests passed. Homey CLI validated and uploaded build 68. The Homey Apps API moved build 68 to Test and confirmed its state.
+- The public test installation page reports v1.10.39, and the public Apps API reports test v1.10.39 and live v1.10.38.
+
+## 2026-11-28 — State Capture Device colour-mode restore
+
+### Requested
+- Investigate a user report where restoring lights after a motion scene appeared to replay earlier scenes and did not return to the original scene; fix the device if this was not a Flow configuration error.
+
+### Findings
+- Colour lights retain values for both colour temperature and hue/saturation while only one mode is active. State Capture Device captured every selected value but not a read-only `light_mode`, then restored all values sequentially with a delay. This visibly replayed stale values from the inactive mode, and the last colour capability written could leave the light in a different mode from the captured scene.
+- Repeated stack pushes are a separate Flow configuration concern: each push adds another undo level, so a motion scene should push once at the start and pop once at the end (or guard the push with `Stack is empty`).
+
+### Result
+- Captures that include both temperature and colour controls now preserve the current `light_mode`, including when that capability is read-only.
+- Restore uses the captured mode as context, applies only temperature or only hue/saturation as appropriate, and does not treat a read-only mode as an application error.
+- Added regression coverage for capture and both restore modes, updated the guide and changelog, and audited both State Editor variants: their zone/item capability round-trip preserves the added mode entry without a schema or UI change.
+
+## 2026-11-11 — Release check: no new test build
+
+### Requested
+- Submit the newest test version for production and rewrite the community post source for it.
+
+### Findings
+- The developer portal lists build 67 (v1.10.38) as the newest build, in state Live since 2026-10-30. There is no newer build, not even a draft. The Athom app API reports `liveVersion` 1.10.38 and no separate `testVersion`, and the Store and test pages both show 1.10.38.
+- `main` matches the live build. Release PR #77 had a single commit with the same tree as its merge commit, and no app code has changed since. The Flow cards in the live manifest have the same arguments, tokens and titles as `main`, and the permissions are the same. The cards and drivers that only `main` lists are all marked deprecated, and the Store API does not list deprecated items.
+- Since the release only the shortened Store readme and its translations, `.homeyignore`, docs and repo text have changed. The Store still shows the long readme from build 67, and the short one appears only with the next published build.
+
+### Result
+- Nothing published or submitted. Lars chose to wait and ship the short readme with the next release that has real changes. `HOMEY_COMMUNITY_LISTING.md` already describes v1.10.38 in store and test and was left unchanged.
+
 ## 2026-10-30 — v1.10.38 live: Store readme and community listing clean-up
 
 ### Requested

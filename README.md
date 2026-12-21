@@ -65,6 +65,7 @@ Make a room active without a motion sensor, for example when someone turns on th
 | **Setup** | Choose lights, switches and doors to follow, then move the device to the room |
 | **Timed (default)** | Active for a chosen number of minutes after each event |
 | **Follow** | Active as long as a followed device is on or open |
+| **After a Homey restart** | Keep (default), off, or on for the chosen time |
 | **Flow cards** | Activate for a set time (seconds, minutes or hours), hold active, end now |
 
 [📚 Read Virtual Motion guide →](https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html)

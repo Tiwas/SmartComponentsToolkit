@@ -9,7 +9,7 @@ All notable changes to Smart (Components) Toolkit for Homey will be documented i
 ## [1.10.40] - December 2026 (Test channel)
 
 ### Added
-- **Virtual Motion**, a motion sensor without hardware that makes the room it is placed in active. It follows the lights, switches and doors you choose, for a set time after each event (10 minutes by default) or as long as one of them is on or open. The countdown survives app restarts.
+- **Virtual Motion**, a motion sensor without hardware that makes the room it is placed in active. It follows the lights, switches and doors you choose, for a set time after each event (10 minutes by default) or as long as one of them is on or open. The countdown survives app restarts, and a setting decides whether the device keeps its state (default), is off, or is on for the chosen time after Homey itself has restarted.
 - Flow cards for Virtual Motion: *Activate for a set time* (seconds, minutes or hours), *Hold active* and *End now*. See the [Virtual Motion guide](https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html).
 
 ### Removed

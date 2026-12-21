@@ -2,6 +2,9 @@
 
 const MODE_TIMED = "timed";
 const MODE_FOLLOW = "follow";
+const REBOOT_KEEP = "keep";
+const REBOOT_OFF = "off";
+const REBOOT_ON = "on";
 const DEFAULT_MINUTES = 10;
 const MAX_MINUTES = 24 * 60;
 const MINUTE_MS = 60 * 1000;
@@ -46,9 +49,11 @@ class VirtualMotionState {
    * @param {number} options.durationMinutes - Active time after an event.
    * @param {object} [options.stored] - Result of an earlier toJSON(). A time more
    *   than 24 hours ahead can only come from a clock change and is shortened.
+   * @param {string} [options.afterReboot] - "off" or "on" to replace the stored
+   *   state when Homey was restarted, see resolveReboot(). Otherwise it is kept.
    * @param {function(): number} [options.now] - Clock in milliseconds.
    */
-  constructor({ mode, durationMinutes, stored, now = () => Date.now() }) {
+  constructor({ mode, durationMinutes, stored, afterReboot, now = () => Date.now() }) {
     this.now = now;
     this.sources = new Map();
     this.until = Number.isFinite(stored?.until)
@@ -56,6 +61,7 @@ class VirtualMotionState {
       : null;
     this.held = stored?.held === true;
     this.ended = stored?.ended === true;
+    this.pendingReboot = [REBOOT_OFF, REBOOT_ON].includes(afterReboot) ? afterReboot : REBOOT_KEEP;
     this.configure({ mode, durationMinutes });
   }
 
@@ -107,6 +113,25 @@ class VirtualMotionState {
   }
 
   /**
+   * Apply the choice for a restart of Homey, once it is known whether that is
+   * why the app started. Anything that started or ended the motion in the
+   * meantime is newer than the restart and wins.
+   *
+   * @param {boolean} rebooted - False when only the app was restarted.
+   * @returns {void}
+   */
+  resolveReboot(rebooted) {
+    const choice = rebooted ? this.pendingReboot : REBOOT_KEEP;
+    this.pendingReboot = REBOOT_KEEP;
+    if (choice === REBOOT_OFF) this.end();
+    if (choice === REBOOT_ON) {
+      this.until = null;
+      this.held = false;
+      this.activateFor(this.durationMinutes);
+    }
+  }
+
+  /**
    * Set which sources are followed. Known values of kept sources remain.
    *
    * end() applies to the sources that were on or unread at that time, so it is
@@ -143,6 +168,7 @@ class VirtualMotionState {
     this.sources.set(key, { active, updatedAt });
 
     if (previous.active === false && active === true) {
+      this.pendingReboot = REBOOT_KEEP;
       this.ended = false;
       if (this.mode === MODE_TIMED) this.activateFor(this.durationMinutes);
       return;
@@ -176,6 +202,7 @@ class VirtualMotionState {
    * @returns {void}
    */
   activateFor(minutes) {
+    this.pendingReboot = REBOOT_KEEP;
     this.until = Math.max(this.now() + Math.round(minutes * MINUTE_MS), this.until || 0);
   }
 
@@ -185,6 +212,7 @@ class VirtualMotionState {
    * @returns {void}
    */
   hold() {
+    this.pendingReboot = REBOOT_KEEP;
     this.held = true;
   }
 
@@ -195,6 +223,7 @@ class VirtualMotionState {
    * @returns {void}
    */
   end() {
+    this.pendingReboot = REBOOT_KEEP;
     this.until = null;
     this.held = false;
     this.ended = this.anySourceActive() || !this.allSourcesKnown();
@@ -217,11 +246,13 @@ class VirtualMotionState {
   /**
    * Tell whether an inactive result can be trusted. In follow mode it cannot
    * until every source has been read, for example while Homey is starting,
-   * unless the motion was ended by hand.
+   * unless the motion was ended by hand. Nor can it while a restart of Homey
+   * may still turn the motion on.
    *
    * @returns {boolean} True when isActive() is final.
    */
   isSettled() {
+    if (this.pendingReboot === REBOOT_ON) return false;
     return this.mode !== MODE_FOLLOW || this.ended || this.allSourcesKnown();
   }
 

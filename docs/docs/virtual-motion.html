@@ -87,6 +87,17 @@
             </div>
         </section>
 
+        <section class="bg-white rounded-lg p-6 mb-8 shadow-sm border border-gray-200" id="restart">
+            <h2 class="text-2xl font-semibold text-purple-700 mb-4">After a Homey restart</h2>
+            <p class="text-gray-700 mb-4">Choose in the device settings what the device does when Homey itself has restarted, for example after a power cut. An update of the app does not count as a restart: then the device always continues where it was.</p>
+            <ul class="list-disc ml-6 text-gray-700 space-y-2">
+                <li><strong>Keep (default):</strong> a time or a hold continues. A time that ran out while Homey was off has ended.</li>
+                <li><strong>Off:</strong> the same as <em>End now</em>. A followed device that is already on is ignored until it is turned on again.</li>
+                <li><strong>On:</strong> active for the time in the device settings. An earlier time or hold is replaced. If a Flow turns on the light when the zone becomes active, this can happen at night when the power returns.</li>
+            </ul>
+            <p class="text-gray-600 text-sm mt-4">A Flow card or a followed device that is used while Homey is still starting takes precedence over this setting.</p>
+        </section>
+
         <section class="mb-8" id="cards">
             <h2 class="text-2xl font-bold text-gray-900 mb-4">Flow cards</h2>
             <div class="grid md:grid-cols-3 gap-6">
@@ -98,7 +109,7 @@
                 <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
                     <span class="card-type-badge">Then</span>
                     <h3 class="text-lg font-semibold text-purple-700 my-3">Hold active</h3>
-                    <p class="text-gray-700">Active until <em>End now</em> is run, also after an app restart.</p>
+                    <p class="text-gray-700">Active until <em>End now</em> is run, also after a restart unless you choose otherwise in the settings.</p>
                 </div>
                 <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
                     <span class="card-type-badge">Then</span>
@@ -136,7 +147,7 @@ WHEN: The TV was turned off     THEN: Virtual Motion (Living room): End now</pre
                 <li>It does not know whether anyone is in the room. If you stay longer than the chosen time without a new event, the zone becomes inactive. Choose a time that suits the room.</li>
                 <li>Homey does not tell apps who turned on a light. A Flow that turns on every light in the house therefore also activates every room that follows those lights.</li>
                 <li>When a room becomes active, Homey also marks the zones above it, such as Home, as active.</li>
-                <li>A light that is already on when the app starts does not activate the zone in timed mode. A time or hold that was running continues after the restart.</li>
+                <li>A light that is already on when the app starts does not activate the zone in timed mode. A time or hold that was running continues, unless you choose otherwise for a <a href="#restart" class="underline">restart of Homey</a>.</li>
                 <li>If a followed device is removed from Homey, <em>Source Error</em> is shown and the others are still followed. Open repair and untick it.</li>
                 <li>Lights, switches, contact sensors and garage doors can be followed. For anything else, use the Flow cards.</li>
             </ul>

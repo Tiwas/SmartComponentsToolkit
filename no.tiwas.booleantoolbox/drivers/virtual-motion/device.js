@@ -6,6 +6,7 @@ const VirtualMotionState = require("../../lib/VirtualMotionState");
 
 const CONFIG_KEY = "virtual_motion_config";
 const STATE_KEY = "virtual_motion_state";
+const BOOT_KEY = "virtual_motion_boot_id";
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const RETRY_INTERVAL_MS = 30 * 1000;
 const DESTROYED_REFRESH_MS = 1000;
@@ -49,14 +50,42 @@ module.exports = class VirtualMotionDevice extends Homey.Device {
       mode: settings.mode,
       durationMinutes: settings.duration_minutes,
       stored: this.getStoreValue(STATE_KEY),
+      afterReboot: settings.after_reboot,
     });
     this.state.setSourceKeys(this.sources.map(source => this.getSourceKey(source)));
 
     // A countdown that expired while the app was stopped must end now, also
     // when the Homey API needs time to start.
     await this.applyInBackground();
+    await this.checkReboot();
     await this.refreshSources();
     this.logger.info(`Virtual Motion initialized with ${this.sources.length} sources`);
+  }
+
+  /**
+   * Find out whether Homey itself was restarted since the last time, and apply
+   * the user's choice for that. An app update keeps the boot id, so it changes
+   * nothing. Homey may need time to answer after a restart: then try again.
+   *
+   * @returns {Promise<void>} Always resolves.
+   */
+  async checkReboot() {
+    try {
+      const api = await this.homey.app.ensureHomeyApi();
+      const bootId = (await api.system.getInfo())?.bootId;
+      if (this._isDeleting) return;
+      if (!bootId) this.logger.warn("Homey has no boot id, so a restart cannot be recognised");
+
+      const previous = this.getStoreValue(BOOT_KEY);
+      this.state.resolveReboot(Boolean(bootId && previous) && bootId !== previous);
+      await this.applyInBackground();
+      if (bootId && bootId !== previous) await this.setStoreValue(BOOT_KEY, bootId);
+    } catch (error) {
+      if (this._isDeleting) return;
+      this.logger.warn(`Could not check whether Homey was restarted: ${error.message}`);
+      clearTimeout(this.rebootTimer);
+      this.rebootTimer = setTimeout(() => this.checkReboot(), RETRY_INTERVAL_MS);
+    }
   }
 
   /**
@@ -342,6 +371,7 @@ module.exports = class VirtualMotionDevice extends Homey.Device {
     this._isDeleting = true;
     clearTimeout(this.refreshTimer);
     clearTimeout(this.applyTimer);
+    clearTimeout(this.rebootTimer);
     [...(this.sourceListeners?.keys() || [])].forEach(key => this.destroySourceListener(key));
   }
 

@@ -60,12 +60,24 @@
 *   **Persistence:** Continuous-absence timestamps and fired thresholds are stored in Homey settings. An app restart resumes an active countdown and does not repeat a threshold that already fired in the same absence episode.
 *   **Key Files:** `lib/PresenceManager.js`, `.homeycompose/flow/triggers/presence_*.json`, `PresenceManager.test.js`, and `app.js` (lifecycle and card routing).
 
+### 9. Virtual Motion
+*   **Purpose:** Makes the zone a device is placed in active without a motion sensor. Homey's zone activity is read-only in the API and only follows devices in the zone, so the driver exposes `alarm_motion` (capability option `zoneActivity`, on by default) instead of a card that takes a zone.
+*   **State:** `lib/VirtualMotionState.js` decides when motion is active and has no Homey dependency. It holds the running time (`until`), the manual hold (`held`), the last value of each followed source, and `ended`, which makes *End now* last in follow mode until a source turns on again. `toJSON()` is stored under `virtual_motion_state`, so a restart continues the countdown.
+*   **Events:** only a change from off to on (or closed to open) counts. The first value after startup, or after a source was missing, is a baseline. A value older than the known one, or without a time, is ignored, so a slow API answer cannot undo a realtime event. Starting a time never shortens a longer one.
+*   **Timed card:** `virtual_motion_activate_for` takes `amount` and `unit` (`seconds`, `minutes`, `hours`), up to 24 hours. `parseMinutes()` converts and validates it, also for the setting and the pairing page, which use minutes.
+*   **Sources:** `onoff`, `alarm_contact` and `garagedoor_closed` (inverted), including sub-capabilities. They are stored as `virtual_motion_config` (`version`, `sources`). Values come from realtime listeners and a refresh every 5 minutes, or after 30 seconds when a read failed. A deleted source counts as off and raises `alarm_config`, at once when Homey reports the deletion; a source that cannot be read, or whose device is not `ready` yet, keeps its last value.
+*   **Follow mode at startup:** motion is not turned off before every source has been read (`isSettled()`), because that would run the user's "zone became inactive" Flows on each app restart. The motion from before the restart is kept for at most 10 minutes, and only until something has made the device active again, so a source that never answers cannot lock the zone as active. *End now* takes effect at once.
+*   **Failed updates:** a failed capability or storage update is reported to the Flow card and tried again after 30 seconds, or sooner when the countdown ends before that. Saving the settings only fails for an invalid time.
+*   **Images:** `assets/images_virtual_motion/source.png` is the full-size original and is kept out of the app package by `.homeyignore`.
+*   **Pages:** `pair/configure.html` and `repair/configure.html` are the same page. A test fails when the copies differ.
+*   **Key Files:** `drivers/virtual-motion/`, `lib/VirtualMotionState.js`, `.homeycompose/flow/actions/virtual_motion_*.json`, `VirtualMotionState.test.js`, `VirtualMotionDevice.test.js`.
+
 ## Project Structure
 *   `no.tiwas.booleantoolbox/`: Main Homey app source.
     *   `app.js`: Application entry point and diagnostics collector.
     *   `api.js`: Private settings endpoint for generating diagnostic reports.
-    *   `drivers/`: Device drivers (`composite-device`, `logic-device`, `logic-unit`, state and Circadian Light Group drivers).
-    *   `lib/`: Core logic libraries (`CompositeAggregator.js`, `DiagnosticsReport.js`, `FlowIdentity.js`, `FormulaEvaluator.js`, `Logger.js`, `PresenceManager.js`).
+    *   `drivers/`: Device drivers (`composite-device`, `logic-device`, `logic-unit`, `virtual-motion`, state and Circadian Light Group drivers).
+    *   `lib/`: Core logic libraries (`CompositeAggregator.js`, `DiagnosticsReport.js`, `FlowIdentity.js`, `FormulaEvaluator.js`, `Logger.js`, `PresenceManager.js`, `VirtualMotionState.js`).
     *   `locales/`: Translation files.
 *   `docs/`: Documentation and web tools for the GitHub Pages site, published by `.github/workflows/pages.yml` on every push to `main` that changes `docs/` (Pages source: GitHub Actions).
 *   `.github/workflows/message-check.yml` with `.github/scripts/message-check.js`: checks commit messages, branch names, PR, issue and comment text against `AI_RULES.md` §7 on every pull request, push, issue, comment and review. Tests: `node --test .github/scripts/message-check.test.js`.

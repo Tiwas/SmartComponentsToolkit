@@ -1,0 +1,54 @@
+{
+  "name": {
+    "en": "Virtual Motion",
+    "no": "Virtuell bevegelse",
+    "de": "Virtuelle Bewegung",
+    "nl": "Virtuele beweging",
+    "fr": "Mouvement virtuel",
+    "da": "Virtuel bevægelse",
+    "fi": "Virtuaalinen liike",
+    "sv": "Virtuell rörelse",
+    "pl": "Wirtualny ruch",
+    "it": "Movimento virtuale",
+    "es": "Movimiento virtual"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "alarm_motion",
+    "alarm_config"
+  ],
+  "capabilitiesOptions": {
+    "alarm_config": {
+      "title": {
+        "en": "Source Error",
+        "no": "Kildefeil",
+        "de": "Quellenfehler",
+        "nl": "Bronfout",
+        "fr": "Erreur de source",
+        "da": "Kildefejl",
+        "fi": "Lähdevirhe",
+        "sv": "Källfel",
+        "pl": "Błąd źródła",
+        "it": "Errore sorgente",
+        "es": "Error de origen"
+      },
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/config_error.svg"
+    }
+  },
+  "images": {
+    "large": "/assets/images_virtual_motion/large.png",
+    "small": "/assets/images_virtual_motion/small.png"
+  },
+  "pair": [
+    {
+      "id": "configure"
+    }
+  ],
+  "repair": [
+    {
+      "id": "configure"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "mode",
+    "type": "dropdown",
+    "label": {
+      "en": "Zone is active",
+      "no": "Sonen er aktiv",
+      "de": "Zone ist aktiv",
+      "nl": "Zone is actief",
+      "fr": "La zone est active",
+      "da": "Zonen er aktiv",
+      "fi": "Alue on aktiivinen",
+      "sv": "Zonen är aktiv",
+      "pl": "Strefa jest aktywna",
+      "it": "La zona è attiva",
+      "es": "La zona está activa"
+    },
+    "value": "timed",
+    "values": [
+      {
+        "id": "timed",
+        "label": {
+          "en": "For a set time after each event",
+          "no": "En bestemt tid etter hver hendelse",
+          "de": "Für eine feste Zeit nach jedem Ereignis",
+          "nl": "Een vaste tijd na elke gebeurtenis",
+          "fr": "Pendant une durée fixe après chaque événement",
+          "da": "Et bestemt tidsrum efter hver hændelse",
+          "fi": "Määräajan jokaisen tapahtuman jälkeen",
+          "sv": "En bestämd tid efter varje händelse",
+          "pl": "Przez określony czas po każdym zdarzeniu",
+          "it": "Per un tempo fisso dopo ogni evento",
+          "es": "Durante un tiempo fijo tras cada evento"
+        }
+      },
+      {
+        "id": "follow",
+        "label": {
+          "en": "As long as a followed device is on or open",
+          "no": "Så lenge en fulgt enhet er på eller åpen",
+          "de": "Solange ein verfolgtes Gerät eingeschaltet oder offen ist",
+          "nl": "Zolang een gevolgd apparaat aan of open is",
+          "fr": "Tant qu'un appareil suivi est allumé ou ouvert",
+          "da": "Så længe en fulgt enhed er tændt eller åben",
+          "fi": "Niin kauan kuin seurattu laite on päällä tai auki",
+          "sv": "Så länge en följd enhet är på eller öppen",
+          "pl": "Dopóki śledzone urządzenie jest włączone lub otwarte",
+          "it": "Finché un dispositivo seguito è acceso o aperto",
+          "es": "Mientras un dispositivo seguido esté encendido o abierto"
+        }
+      }
+    ],
+    "hint": {
+      "en": "If the zone stays active while a light is on, a Flow that turns the light off when the zone is inactive will never run.",
+      "no": "Hvis sonen er aktiv så lenge lyset er på, vil en flow som slår av lyset når sonen er inaktiv, aldri kjøre.",
+      "de": "Bleibt die Zone aktiv, solange ein Licht an ist, wird ein Flow, der das Licht bei inaktiver Zone ausschaltet, nie ausgeführt.",
+      "nl": "Als de zone actief blijft zolang een lamp aan is, wordt een Flow die de lamp uitschakelt bij een inactieve zone nooit uitgevoerd.",
+      "fr": "Si la zone reste active tant qu'une lumière est allumée, un Flow qui l'éteint quand la zone est inactive ne s'exécutera jamais.",
+      "da": "Hvis zonen er aktiv, så længe lyset er tændt, vil et flow, der slukker lyset, når zonen er inaktiv, aldrig køre.",
+      "fi": "Jos alue pysyy aktiivisena valon ollessa päällä, Flow, joka sammuttaa valon alueen ollessa epäaktiivinen, ei koskaan käynnisty.",
+      "sv": "Om zonen är aktiv så länge lampan är tänd körs aldrig ett Flow som släcker lampan när zonen är inaktiv.",
+      "pl": "Jeśli strefa pozostaje aktywna, gdy światło jest włączone, Flow wyłączający światło przy nieaktywnej strefie nigdy się nie uruchomi.",
+      "it": "Se la zona resta attiva finché una luce è accesa, un Flow che la spegne quando la zona è inattiva non verrà mai eseguito.",
+      "es": "Si la zona sigue activa mientras una luz está encendida, un Flow que la apaga cuando la zona está inactiva nunca se ejecutará."
+    }
+  },
+  {
+    "id": "duration_minutes",
+    "type": "number",
+    "label": {
+      "en": "Active time (minutes)",
+      "no": "Aktiv tid (minutter)",
+      "de": "Aktive Zeit (Minuten)",
+      "nl": "Actieve tijd (minuten)",
+      "fr": "Durée d'activité (minutes)",
+      "da": "Aktiv tid (minutter)",
+      "fi": "Aktiivinen aika (minuuttia)",
+      "sv": "Aktiv tid (minuter)",
+      "pl": "Czas aktywności (minuty)",
+      "it": "Tempo di attività (minuti)",
+      "es": "Tiempo activo (minutos)"
+    },
+    "value": 10,
+    "min": 1,
+    "max": 1440,
+    "hint": {
+      "en": "Used after a followed device is turned on or opened. A new event starts the time again. A time that is already running is not changed.",
+      "no": "Brukes når en fulgt enhet slås på eller åpnes. En ny hendelse starter tiden på nytt. En tid som alt løper, endres ikke.",
+      "de": "Gilt, nachdem ein verfolgtes Gerät eingeschaltet oder geöffnet wurde. Ein neues Ereignis startet die Zeit neu. Eine bereits laufende Zeit wird nicht geändert.",
+      "nl": "Wordt gebruikt nadat een gevolgd apparaat wordt ingeschakeld of geopend. Een nieuwe gebeurtenis start de tijd opnieuw. Een lopende tijd wordt niet gewijzigd.",
+      "fr": "Utilisée après l'allumage ou l'ouverture d'un appareil suivi. Un nouvel événement relance la durée. Une durée déjà en cours n'est pas modifiée.",
+      "da": "Bruges, når en fulgt enhed tændes eller åbnes. En ny hændelse starter tiden igen. En tid, der allerede løber, ændres ikke.",
+      "fi": "Käytetään, kun seurattu laite kytketään päälle tai avataan. Uusi tapahtuma aloittaa ajan alusta. Jo käynnissä oleva aika ei muutu.",
+      "sv": "Används när en följd enhet slås på eller öppnas. En ny händelse startar om tiden. En tid som redan löper ändras inte.",
+      "pl": "Stosowany po włączeniu lub otwarciu śledzonego urządzenia. Nowe zdarzenie uruchamia czas od nowa. Trwający czas nie jest zmieniany.",
+      "it": "Usato dopo che un dispositivo seguito viene acceso o aperto. Un nuovo evento fa ripartire il tempo. Un tempo già in corso non cambia.",
+      "es": "Se usa cuando un dispositivo seguido se enciende o se abre. Un nuevo evento reinicia el tiempo. Un tiempo ya en curso no cambia."
+    }
+  }
+]

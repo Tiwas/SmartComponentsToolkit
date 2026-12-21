@@ -136,7 +136,6 @@
         <div class="bg-white rounded-lg p-6 mb-6 shadow-sm border border-gray-200 border-l-4 border-l-purple-500">
             <div class="flex items-center gap-3 mb-4">
                 <h2 class="text-2xl font-semibold text-purple-600">Composite Device</h2>
-                <span class="device-badge badge-new">v1.10.22 test</span>
             </div>
 
             <p class="mb-4 text-gray-700">Combines one shared capability from multiple Homey devices into one continuously updated virtual sensor or alarm.</p>
@@ -150,6 +149,22 @@
                 <strong>Examples:</strong> highest humidity from five sensors, average room temperature, any open contact alarm, or the circular average of 23:00 and 01:00 (00:00).
             </div>
             <p><a href="composite-device.html" class="text-purple-600 hover:text-purple-800 font-semibold">Read Composite Device guide &rarr;</a></p>
+        </div>
+
+        <!-- Virtual Motion -->
+        <div class="bg-white rounded-lg p-6 mb-6 shadow-sm border border-gray-200 border-l-4 border-l-purple-500">
+            <div class="flex items-center gap-3 mb-4">
+                <h2 class="text-2xl font-semibold text-purple-600">Virtual Motion</h2>
+                <span class="device-badge badge-new">Test v1.10.40</span>
+            </div>
+
+            <p class="mb-4 text-gray-700">A motion sensor without hardware. It makes the zone it is placed in active when a followed light, switch or door is turned on or opened, or when a Flow card asks for it.</p>
+            <ul class="space-y-2 mb-4 text-gray-700">
+                <li>• <strong>Timed (default):</strong> active for a chosen number of minutes after each event</li>
+                <li>• <strong>Follow:</strong> active as long as a followed device is on or open</li>
+                <li>• <strong>Flow cards:</strong> activate for a set time (seconds, minutes or hours), hold active, end now</li>
+            </ul>
+            <p><a href="virtual-motion.html" class="text-purple-600 hover:text-purple-800 font-semibold">Read Virtual Motion guide &rarr;</a></p>
         </div>
 
         <!-- Logic Device -->

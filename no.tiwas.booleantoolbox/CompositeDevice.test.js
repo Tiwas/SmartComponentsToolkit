@@ -360,7 +360,6 @@ describe("CompositeDeviceDriver", () => {
     expect(pairedDevice).toMatchObject({
       name: "Highest Humidity",
       class: "sensor",
-      icon: "/icon.svg",
       capabilities: ["measure_composite", "alarm_config"],
     });
     expect(pairedDevice.capabilitiesOptions.measure_composite.units)

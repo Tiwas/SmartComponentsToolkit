@@ -638,6 +638,25 @@
       "solar_event_blue_hour_evening": "Sininen hetki (ilta)",
       "solar_event_solar_noon": "Auringon keskipäivä",
       "solar_event_solar_midnight": "Auringon keskiyö"
+    },
+    "virtual_motion": {
+      "title": "Virtuaalinen liike",
+      "intro": "Aktivoi huoneen ilman liiketunnistinta. Lisää laite ja siirrä se sitten alueelle, jonka sen pitää aktivoida.",
+      "sources_label": "Seurattavat laitteet",
+      "sources_help": "Valon tai kytkimen kytkeminen päälle tai oven avaaminen aktivoi alueen. Jätä valitsematta, jos käytät vain Flow-kortteja.",
+      "filter": "Hae laitetta tai huonetta",
+      "loading": "Ladataan laitteita…",
+      "none_found": "Ei vastaavia laitteita.",
+      "selected": "Valittu",
+      "missing": "Ei löydy Homeysta",
+      "mode_label": "Alue on aktiivinen",
+      "mode_timed": "Määräajan jokaisen tapahtuman jälkeen",
+      "mode_follow": "Niin kauan kuin seurattu laite on päällä tai auki",
+      "mode_follow_help": "Jos alue pysyy aktiivisena valon ollessa päällä, Flow, joka sammuttaa valon alueen ollessa epäaktiivinen, ei koskaan käynnisty.",
+      "minutes_label": "Aktiivinen aika (minuuttia)",
+      "name_label": "Nimi",
+      "create": "Lisää laite",
+      "save": "Tallenna"
     }
   },
   "parse": {
@@ -727,5 +746,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Anna aika, joka on yli 0 ja enintään 24 tuntia.",
+    "name_required": "Anna nimi.",
+    "source_unavailable": "Valittu laite ei ole enää saatavilla. Sulje sivu ja yritä uudelleen."
   }
 }

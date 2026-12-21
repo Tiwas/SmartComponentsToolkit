@@ -1,11 +1,11 @@
 URL: https://community.homey.app/t/app-smart-components-toolkit-was-boolean-toolbox-create-advanced-logic-with-simple-formulas-v1-10-16-store-v1-10-27-test-logic-device-reliability/143906
 
-Title: [APP] Smart (Components) Toolkit (was: Boolean Toolbox) - Create advanced logic with simple formulas [v1.10.38 store & test - Presence+, Circadian Light Group, Composite Device]
+Title: [APP] Smart (Components) Toolkit (was: Boolean Toolbox) - Create advanced logic with simple formulas [v1.10.38 store, v1.10.40 test - Virtual Motion, Presence+, Circadian Light Group]
 
 Content:
 ![xlarge|690x483](upload://iSxhJPUltgcgPQ7gy4z5iisCv5F.jpeg)
 
-# Smart (Components) Toolkit — v1.10.38 (store and test)
+# Smart (Components) Toolkit — v1.10.38 (store), v1.10.40 (test)
 
 > **📚 Full Documentation:** https://tiwas.github.io/SmartComponentsToolkit/
 
@@ -15,20 +15,39 @@ Replace complex flow networks with powerful logic devices controlled by dynamic 
 
 ---
 
-## What's new in v1.10.38
+## What's new in v1.10.40 (test)
 
-v1.10.38 is now live in the Homey App Store, and the store and the test channel run the same version. If you come from the previous store version (v1.10.16), this is what you get:
+- **Virtual Motion.** A new device that makes a room active without a motion sensor. Homey only marks a zone as active when a device in it reports motion, so rooms without a sensor could not use your zone Flows. Now they can: someone turns on the light in the garage, and the garage becomes active. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html" target="_blank">Virtual Motion guide</a>
+- **Three new Flow cards** for Virtual Motion: *Activate for a set time*, *Hold active* and *End now*. The first one works like a motion alarm that lasts for the seconds, minutes or hours you choose and then ends by itself, so you don't need a timer to turn the light off again.
+- **State Capture Device.** A capture that holds both colour temperature and hue or saturation now remembers which colour mode was active, so restoring it no longer replays old colour values. Colour and brightness are still set separately, so you may see a brief transition. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/state-capture-device.html" target="_blank">State Capture guide</a>
 
-- **Presence+.** Start a Flow only after one selected person, or everyone, has stayed away for a chosen number of minutes. A return cancels the pending trigger, so brief Home/Away glitches are filtered out. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/presence-plus.html" target="_blank">Presence+ guide</a>
-- **Composite Device.** Combine the same capability from several devices into one live value: average, minimum or maximum of numbers, any/all of alarms, or text and clock values, with triggers for every change or for changes above a threshold. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/composite-device.html" target="_blank">Composite Device guide</a>
-- **Circadian Light Group.** The schedule follows your Homey's time zone, mornings can have their own profile, and cards no longer hit Homey's 60-second timeout. New *… and report the result* cards tell you which lights did not answer, and Collections pause, resume and switch more reliably. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/circadian-light-group.html" target="_blank">Circadian Light Group guide</a>
-- **Waits longer than one minute.** *Start waiting…* cards wait in the background and a *…wait finished* trigger continues your Flow, for both Conditional Gates and Waiter Gates. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/conditional-gates.html" target="_blank">Conditional Gates</a> · <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/waiter-gates.html" target="_blank">Waiter Gates</a>
-- **New Flow cards.** Math Compare, Gradient Map and *Get the name of this Flow*. <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/flow-cards.html" target="_blank">Flow Cards Reference</a>
-- **Logic Unit and Logic Device.** The *Formula result* alarm works with Homey's standard alarm cards again, new *Formula changed* triggers fire on every TRUE/FALSE change, and Logic Devices that depend on other Logic Devices keep working after an app restart.
-- **Diagnostic report.** Generate a privacy-conscious report from App Settings and open a prefilled GitHub issue. Nothing is uploaded automatically.
-- **Reliability.** Shared realtime subscriptions keep devices updated after network hiccups and stop the memory growth that could make Homey restart the app.
+The Homey App Store has v1.10.38. Install the test version (link at the bottom) to try the new device.
 
 <a href="https://github.com/tiwas/SmartComponentsToolkit/blob/main/CHANGELOG.md" target="_blank">Full version history (CHANGELOG)</a>
+
+---
+
+## 🚶 Virtual Motion
+
+A motion sensor without hardware. Place it in a room, choose the lights, switches and doors it should follow, and the zone becomes active when one of them is turned on or opened. Your ordinary zone Flows then work in rooms without a sensor too.
+
+- **For a set time after each event (default):** the zone is active for the number of minutes you choose, 10 by default. A new event starts the time again, and the countdown survives an app restart.
+- **As long as a followed device is on or open:** the zone stays active until everything it follows is off or closed. Don't combine this with a Flow that turns the light off when the zone is inactive, because the light keeps the zone active.
+- **Flow cards:** *Activate for [time] [unit]* (seconds, minutes or hours), *Hold active* and *End now*. Choose no devices to follow if you only want to use the cards.
+
+```
+WHEN: The zone Garage has been inactive for 5 minutes
+THEN: Turn off the garage light
+
+WHEN: The button by the stairs was pressed
+THEN: Virtual Motion (Basement): Activate for 30 minutes
+```
+
+**Setup:** add the device, choose what to follow, and move it to the room it should activate.
+
+> **Good to know:** it doesn't know whether someone is actually in the room, so choose a time that suits it. Homey doesn't tell apps who turned on a light, so a Flow that turns on every light also activates the rooms that follow them.
+
+<a href="https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html" target="_blank">→ Read the Virtual Motion guide</a>
 
 ---
 
@@ -138,6 +157,7 @@ THEN: Create a notification with "Lights: [Status]"
 
 | Device | Purpose |
 |--------|---------|
+| **Virtual Motion** | Make a room active without a motion sensor, by following lights, switches and doors or with Flow cards. |
 | **Composite Device** | Aggregate a shared capability across multiple devices as min/max/average, alarm, count, text, or clock time. |
 | **Logic Device** | Boolean logic with visual wizard. Combine device states into TRUE/FALSE using formulas like `A AND B`. |
 | **Logic Unit** | Advanced boolean logic with multiple formulas per device. JSON configuration. |
@@ -217,6 +237,7 @@ THEN: Set fan speed to Mapped value
 
 - <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/getting-started.html" target="_blank">**Getting Started Guide**</a>
 - <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/devices.html" target="_blank">**Device Types Guide**</a>
+- <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html" target="_blank">**Virtual Motion**</a>
 - <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/composite-device.html" target="_blank">**Composite Device**</a>
 - <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/circadian-light-group.html" target="_blank">**Circadian Light Group**</a>
 - <a href="https://tiwas.github.io/SmartComponentsToolkit/docs/presence-plus.html" target="_blank">**Presence+**</a>
@@ -231,7 +252,7 @@ THEN: Set fan speed to Mapped value
 ## Installation and Links
 
 * **Homey App Store (v1.10.38):** <a href="https://homey.app/en-no/app/no.tiwas.booleantoolbox/" target="_blank">Install Smart (Components) Toolkit</a>
-* **Test channel (v1.10.38, same as the store):** <a href="https://homey.app/a/no.tiwas.booleantoolbox/test/" target="_blank">Install test version</a>
+* **Test channel (v1.10.40):** <a href="https://homey.app/a/no.tiwas.booleantoolbox/test/" target="_blank">Install test version</a>
 * **GitHub Repo:** <a href="https://github.com/tiwas/SmartComponentsToolkit" target="_blank">github.com/tiwas/SmartComponentsToolkit</a>
 * **Online Emulator:** <a href="https://tiwas.github.io/SmartComponentsToolkit/tools/emulator.html" target="_blank">Boolean Logic Emulator</a>
 * **Formula Builder:** <a href="https://tiwas.github.io/SmartComponentsToolkit/tools/formula-builder.html" target="_blank">Formula Builder</a>

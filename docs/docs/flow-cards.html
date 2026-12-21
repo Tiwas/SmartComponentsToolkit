@@ -60,6 +60,7 @@
                     <a href="conditional-gates.html" class="text-gray-600 hover:text-purple-600">Conditional Gates</a>
                     <a href="waiter-gates.html" class="text-gray-600 hover:text-purple-600">Waiter Gates</a>
                     <a href="presence-plus.html" class="text-gray-600 hover:text-purple-600">Presence+</a>
+                    <a href="virtual-motion.html" class="text-gray-600 hover:text-purple-600">Virtual Motion</a>
                 </div>
             </div>
         </div>
@@ -113,6 +114,7 @@
                         <li><a href="#action-wait" class="hover:text-purple-600">→ Wait</a></li>
                         <li><a href="#action-wait-until-start" class="hover:text-purple-600">→ Start waiting until becomes</a></li>
                         <li><a href="#action-control-waiter" class="hover:text-purple-600">→ Control Waiter Gate</a></li>
+                        <li><a href="#action-virtual-motion" class="hover:text-purple-600">→ Virtual Motion</a></li>
                     </ul>
                 </div>
             </div>
@@ -881,6 +883,28 @@
                     <p class="text-yellow-200 text-sm">Part of Waiter Gates system. See <a href="waiter-gates.html" class="text-yellow-100 underline">full documentation</a>.</p>
                 </div>
             </div>
+        </div>
+
+        <!-- Virtual Motion -->
+        <div id="action-virtual-motion" class="bg-white rounded-lg p-6 mb-6 shadow-sm border border-gray-200">
+            <h3 class="text-xl font-semibold mb-3 text-purple-700">Virtual Motion: Activate for [time] [unit] / Hold active / End now</h3>
+            <p class="text-gray-700 mb-4">Makes the zone the Virtual Motion device is in active, without a motion sensor.</p>
+
+            <div class="flow-card">
+                <p class="text-sm text-gray-600 mb-2">Cards:</p>
+                <ul class="space-y-2 text-gray-800">
+                    <li><span class="code-inline">Activate for [time] [unit]</span> - A time in seconds, minutes or hours, up to 24 hours. It ends by itself, so a Flow that turns off the light when the zone is inactive needs no timer. Running it again starts the time again, but never shortens a longer time that is already running</li>
+                    <li><span class="code-inline">Hold active</span> - Active until End now is run, also after an app restart</li>
+                    <li><span class="code-inline">End now</span> - Clears both the time and the hold</li>
+                </ul>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded p-4 mt-4">
+                <p class="font-semibold text-purple-700 mb-2">Example:</p>
+                <p class="text-gray-700"><strong>WHEN</strong> The button by the stairs was pressed</p>
+                <p class="text-gray-700"><strong>THEN</strong> Virtual Motion (Basement): Activate for [30] [minutes]</p>
+            </div>
+            <p class="text-sm mt-4"><a href="virtual-motion.html" class="text-purple-600 hover:text-purple-800 font-semibold">Virtual Motion setup, examples and limitations &rarr;</a></p>
         </div>
 
         <!-- Device-Specific Cards -->

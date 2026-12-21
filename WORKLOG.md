@@ -1,5 +1,50 @@
 # Worklog
 
+## 2026-12-21 — Virtual Motion device, v1.10.40
+
+### Requested
+- Build the proposed virtual motion sensor, have it reviewed, publish the package, and update the community post and the web pages.
+- Device images in the same style as the other devices, and no separate black icons for Virtual Motion and Composite Device.
+- "Active for X [unit]" on the card, so a five-minute alarm can be simulated without a timer to turn the light off.
+
+### Implemented
+- New driver `virtual-motion` with `alarm_motion`, a timed mode (default 10 minutes) and a follow mode, pairing and repair pages, and the cards *Activate for a set time* (seconds, minutes or hours), *Hold active* and *End now*. All texts are in the app's 11 languages. The rules are in `lib/VirtualMotionState.js`, without any Homey dependency.
+- Device image supplied by the user. `drivers/composite-device/assets/icon.svg` and its reference in the pairing code were removed on request.
+- New guide `docs/docs/virtual-motion.html`, plus the overview, device and Flow card pages, README, project documentation, changelog, release notes and community listing. Test badges for features that are now live were removed from the web pages.
+- v1.10.39 was published to Test in November without being committed. Its changes are committed separately before this work.
+
+### Independent code review
+- Eight findings, all confirmed against the code, each with a test that failed first:
+  - Follow mode could keep the motion on when another followed device could not be read. The startup protection now ends as soon as something has made the device active, and after 10 minutes at the latest.
+  - Settings with an invalid time were accepted, and a busy Homey could leave the running mode different from the saved one.
+  - A failed name lookup (`ENOTFOUND`) was treated as a deleted device.
+  - *End now* could keep applying after its sources had been replaced in repair. The suggested fix would also have cleared it on every restart, so that case is kept.
+  - An API answer without a time could undo a newer realtime event.
+  - A deleted source was noticed after up to 5 minutes, a failed update delayed a short countdown, and capabilities that cannot be read were offered during pairing.
+
+### Findings
+- Homey CLI 4.0.5 could no longer start `homey app run --remote` ("A homey delegation token must be bound to one Homey"). CLI versions after it need Node 22 or 24. CLI 4.6.4 on Node 24 works.
+
+### Verification
+- All 536 Jest tests in 27 suites pass on Node 20 and Node 24. Homey validates the package at level `publish`, and the bundle is 918 files and 8.34 MB.
+- Tested on the user's Homey with the development build: pairing listed 72 followable devices and rejected an invalid time. Turning a followed device on made the zone active, and it became inactive by itself after two minutes. The card with 5 seconds, *Hold active*, *End now*, follow mode and changed settings worked, and times of 0 and 25 hours were rejected. All 12 devices of the app were available after the restart.
+- The pairing and repair page was tested in a browser with simulated data. Repair was not run on the Homey, and Composite Devices that were added earlier with the removed icon could not be checked, because the user has none.
+
+## 2026-12-21 — Investigation: activating a zone from Flows or other devices
+
+### Requested
+- Look for good ways to add cards and devices that make a room active the way a motion sensor does, but controlled programmatically (example: someone turns on the garage light, so the zone becomes active).
+
+### Findings
+- Zone activity is read-only in the Homey API: `updateZone` accepts only name, icon and parent. A zone becomes active through a device in that zone, so a card that only takes a zone name cannot work without a device placed there.
+- The SDK lists `alarm_motion`, `alarm_contact`, `alarm_vibration`, `alarm_occupancy` and `alarm_presence` as zone-activating, controlled by the `zoneActivity` capability option. It is `true` by default for `alarm_motion` in `homey-lib`.
+- Logic Device and Logic Units expose `alarm_generic`, which is not in that list, so their results do not activate a zone today.
+- The third-party Zone Activity app already has a Virtual motion trigger with Flow cards, including a timed alarm. No documentation was found for following a light or switch without a Flow.
+- Capability events carry the value and time, not who made the change, so a light turned on by a person cannot be told apart from one turned on by a Flow.
+
+### Result
+- No app code changed and nothing was tested on a Homey. A virtual motion sensor device that can follow other devices was proposed and awaits a decision.
+
 ## 2026-11-28 — Front Garden motion Flow retest
 
 - Recreated the shown named-state path using the real Flow card handlers, in-memory storage and a simulated colour light. The previous code restored the wrong mode for a temperature snapshot. v1.10.39 restored both temperature and colour snapshots with their saved brightness, then Delete removed `Movement`.

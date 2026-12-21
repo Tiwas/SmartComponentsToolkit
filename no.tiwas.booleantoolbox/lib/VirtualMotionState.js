@@ -129,7 +129,8 @@ class VirtualMotionState {
    *
    * The first value, and the first value after a source was missing, is only a
    * baseline. An answer older than the known value, or without a time, is
-   * ignored, so a slow API reply cannot undo a newer realtime event.
+   * ignored, so a slow API reply cannot undo a newer realtime event. An unknown
+   * value, for example while the app of the source is starting, changes nothing.
    *
    * @param {string} key - Source key.
    * @param {boolean|null} active - Source value, or null when it is unknown.
@@ -138,7 +139,7 @@ class VirtualMotionState {
    */
   setSource(key, active, updatedAt) {
     const previous = this.sources.get(key);
-    if (!previous || updatedAt < previous.updatedAt) return;
+    if (!previous || active === null || updatedAt < previous.updatedAt) return;
     this.sources.set(key, { active, updatedAt });
 
     if (previous.active === false && active === true) {

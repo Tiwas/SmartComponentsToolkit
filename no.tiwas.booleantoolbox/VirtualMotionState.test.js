@@ -10,6 +10,7 @@ function createState(options = {}) {
     mode: options.mode || "timed",
     durationMinutes: options.durationMinutes || 10,
     stored: options.stored,
+    afterReboot: options.afterReboot,
     now: () => clock.time,
   });
   state.setSourceKeys(options.keys || ["light"]);
@@ -341,6 +342,78 @@ describe("VirtualMotionState", () => {
       restored.setSource("door", false, 1);
       restored.setSource("light", true, 1);
       expect(restored.isActive()).toBe(false);
+    });
+
+    describe("of Homey itself", () => {
+      const running = { until: 1_000_000 + 60 * MINUTE, held: true, ended: false };
+
+      test.each(["keep", undefined, "something"])("%p continues where it was", (afterReboot) => {
+        const { state } = createState({ stored: running, afterReboot });
+        state.resolveReboot(true);
+        expect(state.toJSON()).toEqual(running);
+      });
+
+      test("off clears the time and the hold", () => {
+        const { state } = createState({ stored: running, afterReboot: "off" });
+        expect(state.isActive()).toBe(true);
+        state.resolveReboot(true);
+        expect(state.isActive()).toBe(false);
+      });
+
+      test("off disregards a followed light that is on until it is turned on again", () => {
+        const { state } = createState({ mode: "follow", afterReboot: "off" });
+        state.resolveReboot(true);
+        state.setSource("light", true, 1);
+        expect(state.isActive()).toBe(false);
+        state.setSource("light", false, 2);
+        state.setSource("light", true, 3);
+        expect(state.isActive()).toBe(true);
+      });
+
+      test("on is active for the configured time, also instead of an earlier hold", () => {
+        const { state, clock } = createState({ stored: running, afterReboot: "on" });
+        state.resolveReboot(true);
+        expect(state.remainingMs()).toBe(10 * MINUTE);
+        clock.time += 10 * MINUTE;
+        expect(state.isActive()).toBe(false);
+      });
+
+      test.each(["off", "on"])("%s does nothing when only the app was restarted", (afterReboot) => {
+        const { state } = createState({ stored: running, afterReboot });
+        state.resolveReboot(false);
+        state.resolveReboot(true);
+        expect(state.toJSON()).toEqual(running);
+      });
+
+      test("on is not settled before it is known whether Homey was restarted", () => {
+        const { state } = createState({ afterReboot: "on" });
+        expect(state.isSettled()).toBe(false);
+        state.resolveReboot(false);
+        expect(state.isSettled()).toBe(true);
+      });
+
+      test.each([
+        ["activateFor", state => state.activateFor(5), true],
+        ["hold", state => state.hold(), true],
+        ["end", state => state.end(), false],
+      ])("%s before the restart is known wins over the setting", (name, action, expected) => {
+        ["off", "on"].forEach(afterReboot => {
+          const { state } = createState({ afterReboot });
+          action(state);
+          const before = state.toJSON();
+          state.resolveReboot(true);
+          expect(state.toJSON()).toEqual(before);
+          expect(state.isActive()).toBe(expected);
+        });
+      });
+
+      test("a light turned on before the restart is known wins over off", () => {
+        const { state } = createState({ mode: "follow", afterReboot: "off" });
+        state.setSource("light", false, 1);
+        state.setSource("light", true, 2);
+        state.resolveReboot(true);
+        expect(state.isActive()).toBe(true);
+      });
     });
 
     test("caps a stored time that lies unreasonably far ahead after a clock change", () => {

@@ -6,9 +6,11 @@
 - Build the proposed virtual motion sensor, have it reviewed, publish the package, and update the community post and the web pages.
 - Device images in the same style as the other devices, and no separate black icons for Virtual Motion and Composite Device.
 - "Active for X [unit]" on the card, so a five-minute alarm can be simulated without a timer to turn the light off.
+- A setting for what the device does after Homey restarts: keep, off or on.
 
 ### Implemented
 - New driver `virtual-motion` with `alarm_motion`, a timed mode (default 10 minutes) and a follow mode, pairing and repair pages, and the cards *Activate for a set time* (seconds, minutes or hours), *Hold active* and *End now*. All texts are in the app's 11 languages. The rules are in `lib/VirtualMotionState.js`, without any Homey dependency.
+- Setting *After a Homey restart*: keep (default), off, or on for the configured time. The boot id from Homey tells a real restart from an app update, so *On* cannot turn on lights at every update.
 - Device image supplied by the user. `drivers/composite-device/assets/icon.svg` and its reference in the pairing code were removed on request.
 - New guide `docs/docs/virtual-motion.html`, plus the overview, device and Flow card pages, README, project documentation, changelog, release notes and community listing. Test badges for features that are now live were removed from the web pages.
 - v1.10.39 was published to Test in November without being committed. Its changes are committed separately before this work.
@@ -25,11 +27,13 @@
 
 ### Findings
 - Homey CLI 4.0.5 could no longer start `homey app run --remote` ("A homey delegation token must be bound to one Homey"). CLI versions after it need Node 22 or 24. CLI 4.6.4 on Node 24 works.
+- CLI 4.6 leaves the production dependencies out of `.homeybuild` when it only validates, so `scripts/check-package.js` measured 109 files instead of 918. The script now builds the package after validating it, and fails when a dependency is missing.
 
 ### Verification
-- All 539 Jest tests in 27 suites pass on Node 20 and Node 24. Homey validates the package at level `publish`, and the bundle is 918 files and 8.34 MB.
+- All 560 Jest tests in 27 suites pass. Homey validates the package at level `publish`, and the bundle is 918 files and 8.35 MB.
 - Tested on the user's Homey with the development build: pairing listed 72 followable devices and rejected an invalid time. Turning a followed device on made the zone active, and it became inactive by itself after two minutes. The card with 5 seconds, *Hold active*, *End now*, follow mode and changed settings worked, and times of 0 and 25 hours were rejected. All 12 devices of the app were available after the restart.
-- The pairing and repair page was tested in a browser with simulated data. Repair was not run on the Homey, and Composite Devices that were added earlier with the removed icon could not be checked, because the user has none.
+- Repair was also run on the Homey: a followed device was added and removed again. The page itself was tested in a browser with simulated data.
+- Composite Devices that were added earlier with the removed icon could not be checked, because the user has none.
 
 ## 2026-12-21 — Investigation: activating a zone from Flows or other devices
 

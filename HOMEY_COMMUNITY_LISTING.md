@@ -31,8 +31,9 @@ The Homey App Store has v1.10.38. Install the test version (link at the bottom) 
 
 A motion sensor without hardware. Place it in a room, choose the lights, switches and doors it should follow, and the zone becomes active when one of them is turned on or opened. Your ordinary zone Flows then work in rooms without a sensor too.
 
-- **For a set time after each event (default):** the zone is active for the number of minutes you choose, 10 by default. A new event starts the time again, and the countdown survives an app restart.
+- **For a set time after each event (default):** the zone is active for the number of minutes you choose, 10 by default. A new event starts the time again.
 - **As long as a followed device is on or open:** the zone stays active until everything it follows is off or closed. Don't combine this with a Flow that turns the light off when the zone is inactive, because the light keeps the zone active.
+- **After a Homey restart:** choose whether the device keeps its state (default), is off, or is on for the chosen time, for example after a power cut. App updates never change it.
 - **Flow cards:** *Activate for [time] [unit]* (seconds, minutes or hours), *Hold active* and *End now*. Choose no devices to follow if you only want to use the cards.
 
 ```

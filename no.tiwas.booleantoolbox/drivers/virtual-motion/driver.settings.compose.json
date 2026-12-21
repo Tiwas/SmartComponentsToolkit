@@ -96,5 +96,86 @@
       "it": "Usato dopo che un dispositivo seguito viene acceso o aperto. Un nuovo evento fa ripartire il tempo. Un tempo già in corso non cambia.",
       "es": "Se usa cuando un dispositivo seguido se enciende o se abre. Un nuevo evento reinicia el tiempo. Un tiempo ya en curso no cambia."
     }
+  },
+  {
+    "id": "after_reboot",
+    "type": "dropdown",
+    "label": {
+      "en": "After a Homey restart",
+      "no": "Etter omstart av Homey",
+      "de": "Nach einem Neustart von Homey",
+      "nl": "Na een herstart van Homey",
+      "fr": "Après un redémarrage de Homey",
+      "da": "Efter genstart af Homey",
+      "fi": "Homeyn uudelleenkäynnistyksen jälkeen",
+      "sv": "Efter omstart av Homey",
+      "pl": "Po ponownym uruchomieniu Homey",
+      "it": "Dopo un riavvio di Homey",
+      "es": "Tras reiniciar Homey"
+    },
+    "value": "keep",
+    "values": [
+      {
+        "id": "keep",
+        "label": {
+          "en": "Keep: continue where it was",
+          "no": "Behold: fortsett der den var",
+          "de": "Beibehalten: fortsetzen wie zuvor",
+          "nl": "Behouden: doorgaan waar het was",
+          "fr": "Conserver : reprendre où c'était",
+          "da": "Behold: fortsæt, hvor den var",
+          "fi": "Säilytä: jatka siitä mihin jäi",
+          "sv": "Behåll: fortsätt där den var",
+          "pl": "Zachowaj: kontynuuj od miejsca przerwania",
+          "it": "Mantieni: riprendi da dove era",
+          "es": "Mantener: continuar donde estaba"
+        }
+      },
+      {
+        "id": "off",
+        "label": {
+          "en": "Off: end the time and the hold",
+          "no": "Av: avslutt tid og hold",
+          "de": "Aus: Zeit und Halten beenden",
+          "nl": "Uit: tijd en vasthouden beëindigen",
+          "fr": "Désactivé : terminer la durée et le maintien",
+          "da": "Fra: afslut tid og hold",
+          "fi": "Pois: lopeta aika ja pito",
+          "sv": "Av: avsluta tid och håll",
+          "pl": "Wył.: zakończ czas i podtrzymanie",
+          "it": "Spento: termina il tempo e il mantenimento",
+          "es": "Apagado: terminar el tiempo y la retención"
+        }
+      },
+      {
+        "id": "on",
+        "label": {
+          "en": "On: active for the time above",
+          "no": "På: aktiv i tiden over",
+          "de": "Ein: aktiv für die Zeit oben",
+          "nl": "Aan: actief gedurende de tijd hierboven",
+          "fr": "Activé : actif pendant la durée ci-dessus",
+          "da": "Til: aktiv i tiden ovenfor",
+          "fi": "Päällä: aktiivinen yllä olevan ajan",
+          "sv": "På: aktiv under tiden ovan",
+          "pl": "Wł.: aktywny przez czas podany wyżej",
+          "it": "Acceso: attivo per il tempo indicato sopra",
+          "es": "Encendido: activo durante el tiempo de arriba"
+        }
+      }
+    ],
+    "hint": {
+      "en": "Only applies when Homey itself restarts, for example after a power cut, not when the app is updated. On can turn on lights at night if a Flow does that when the zone becomes active. With Off, a followed device that is already on is ignored until it is turned on again.",
+      "no": "Gjelder bare når Homey selv starter på nytt, for eksempel etter strømbrudd, ikke når appen oppdateres. På kan tenne lys om natten hvis en flow gjør det når sonen blir aktiv. Med Av blir en fulgt enhet som allerede er på, ignorert til den slås på igjen.",
+      "de": "Gilt nur, wenn Homey selbst neu startet, zum Beispiel nach einem Stromausfall, nicht bei einem App-Update. Ein kann nachts Licht einschalten, wenn ein Flow das bei aktiver Zone tut. Bei Aus wird ein verfolgtes Gerät, das bereits eingeschaltet ist, ignoriert, bis es erneut eingeschaltet wird.",
+      "nl": "Geldt alleen wanneer Homey zelf opnieuw start, bijvoorbeeld na een stroomstoring, niet bij een update van de app. Aan kan 's nachts lampen inschakelen als een Flow dat doet wanneer de zone actief wordt. Bij Uit wordt een gevolgd apparaat dat al aan is genegeerd totdat het opnieuw wordt ingeschakeld.",
+      "fr": "S'applique uniquement quand Homey redémarre, par exemple après une coupure de courant, et non lors d'une mise à jour de l'app. Activé peut allumer des lumières la nuit si un Flow le fait quand la zone devient active. Avec Désactivé, un appareil suivi déjà allumé est ignoré jusqu'à ce qu'il soit rallumé.",
+      "da": "Gælder kun, når Homey selv genstarter, for eksempel efter strømsvigt, ikke når appen opdateres. Til kan tænde lys om natten, hvis et flow gør det, når zonen bliver aktiv. Med Fra ignoreres en fulgt enhed, der allerede er tændt, indtil den tændes igen.",
+      "fi": "Koskee vain Homeyn omaa uudelleenkäynnistystä, esimerkiksi sähkökatkon jälkeen, ei sovelluksen päivitystä. Päällä voi sytyttää valoja yöllä, jos Flow tekee niin alueen aktivoituessa. Pois-valinnalla jo päällä oleva seurattu laite ohitetaan, kunnes se kytketään uudelleen päälle.",
+      "sv": "Gäller bara när Homey själv startar om, till exempel efter ett strömavbrott, inte när appen uppdateras. På kan tända lampor på natten om ett flow gör det när zonen blir aktiv. Med Av ignoreras en följd enhet som redan är på tills den slås på igen.",
+      "pl": "Dotyczy tylko ponownego uruchomienia samego Homey, na przykład po przerwie w zasilaniu, a nie aktualizacji aplikacji. Wł. może zapalić światła w nocy, jeśli Flow robi to, gdy strefa staje się aktywna. Przy Wył. śledzone urządzenie, które jest już włączone, jest pomijane do ponownego włączenia.",
+      "it": "Vale solo quando si riavvia Homey stesso, ad esempio dopo un'interruzione di corrente, non quando l'app viene aggiornata. Acceso può accendere le luci di notte se un Flow lo fa quando la zona diventa attiva. Con Spento, un dispositivo seguito già acceso viene ignorato finché non viene riacceso.",
+      "es": "Solo se aplica cuando se reinicia el propio Homey, por ejemplo tras un corte de luz, no al actualizar la app. Encendido puede encender luces por la noche si un Flow lo hace cuando la zona se activa. Con Apagado, un dispositivo seguido que ya está encendido se ignora hasta que se encienda de nuevo."
+    }
   }
 ]

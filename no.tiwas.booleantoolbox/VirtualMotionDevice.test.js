@@ -90,10 +90,14 @@ function createDevice({ sources, targets = {}, settings, store = {}, motion = fa
     if (!target) throw notFound();
     return target;
   });
+  device.getInfoMock = jest.fn(async () => ({ bootId: "boot-2" }));
   device.homey = {
     __: key => key,
     app: {
-      ensureHomeyApi: jest.fn(api || (async () => ({ devices: { getDevice: device.getDeviceMock } }))),
+      ensureHomeyApi: jest.fn(api || (async () => ({
+        devices: { getDevice: device.getDeviceMock },
+        system: { getInfo: device.getInfoMock },
+      }))),
     },
   };
   device.getSettings = jest.fn(() => ({ mode: "timed", duration_minutes: 10, ...settings }));
@@ -218,7 +222,7 @@ describe("VirtualMotionDevice", () => {
         settings: { mode: "follow" },
         api: async () => {
           if (!apiReady) throw new Error("not ready");
-          return { devices: { getDevice: async () => light } };
+          return { devices: { getDevice: async () => light }, system: { getInfo: async () => ({ bootId: "boot-2" }) } };
         },
       });
       expect(device.motionHistory).toEqual([]);
@@ -242,6 +246,80 @@ describe("VirtualMotionDevice", () => {
       expect(device.motionHistory).toEqual([]);
       await jest.advanceTimersByTimeAsync(1);
       expect(device.motionHistory).toEqual([false]);
+    });
+
+    describe("of Homey itself", () => {
+      const rebooted = { virtual_motion_boot_id: "boot-1" };
+      const held = { virtual_motion_state: { until: null, held: true, ended: false } };
+
+      test("off ends the motion, and only once", async () => {
+        const device = await startDevice({
+          sources: [], motion: true, settings: { after_reboot: "off" }, store: { ...rebooted, ...held },
+        });
+        expect(device.motionHistory).toEqual([false]);
+        expect(device.storeValues.virtual_motion_boot_id).toBe("boot-2");
+      });
+
+      test("on activates for the configured time", async () => {
+        const device = await startDevice({ sources: [], settings: { after_reboot: "on" }, store: rebooted });
+        expect(device.motionHistory).toEqual([true]);
+        await jest.advanceTimersByTimeAsync(10 * MINUTE);
+        expect(device.motionHistory).toEqual([true, false]);
+      });
+
+      test("on does not switch the motion off and on again when a countdown had expired", async () => {
+        const device = await startDevice({
+          sources: [],
+          motion: true,
+          settings: { after_reboot: "on" },
+          store: { ...rebooted, virtual_motion_state: { until: START - 1, held: false, ended: false } },
+        });
+        expect(device.motionHistory).toEqual([]);
+      });
+
+      test.each([["keep", rebooted], ["off", { virtual_motion_boot_id: "boot-2" }], ["off", {}]])(
+        "%s with %p leaves the hold on",
+        async (choice, boot) => {
+          const device = await startDevice({
+            sources: [], motion: true, settings: { after_reboot: choice }, store: { ...boot, ...held },
+          });
+          expect(device.motionHistory).toEqual([]);
+          expect(device.storeValues.virtual_motion_boot_id).toBe("boot-2");
+        },
+      );
+
+      test("tries again when Homey does not answer yet, but a card that was run meanwhile wins", async () => {
+        const options = { sources: [], settings: { after_reboot: "on" }, store: rebooted };
+        const start = async () => {
+          const device = createDevice(options);
+          devices.push(device);
+          device.getInfoMock.mockRejectedValueOnce(new Error("not ready"));
+          await device.onInit();
+          return device;
+        };
+        const device = await start();
+        expect(device.motionHistory).toEqual([]);
+        await jest.advanceTimersByTimeAsync(30 * 1000);
+        expect(device.motionHistory).toEqual([true]);
+
+        const ended = await start();
+        await ended.end();
+        await jest.advanceTimersByTimeAsync(30 * 1000);
+        expect(ended.motionHistory).not.toContain(true);
+        expect(ended.storeValues.virtual_motion_boot_id).toBe("boot-2");
+      });
+
+      test("a Homey without a boot id behaves as keep and is not asked again", async () => {
+        const device = createDevice({
+          sources: [], motion: true, settings: { after_reboot: "off" }, store: { ...rebooted, ...held },
+        });
+        devices.push(device);
+        device.getInfoMock.mockResolvedValue({});
+        await device.onInit();
+        await jest.advanceTimersByTimeAsync(5 * MINUTE);
+        expect(device.motionHistory).toEqual([]);
+        expect(device.getInfoMock).toHaveBeenCalledTimes(1);
+      });
     });
 
     test("stores the countdown", async () => {
@@ -310,10 +388,11 @@ describe("VirtualMotionDevice", () => {
       expect(device.motionHistory).toEqual([false]);
     });
 
-    test("a device without sources never asks the Homey API", async () => {
+    test("a device without sources asks Homey only once, about the restart", async () => {
       const device = await startDevice({ sources: [] });
       await jest.advanceTimersByTimeAsync(20 * MINUTE);
-      expect(device.homey.app.ensureHomeyApi).not.toHaveBeenCalled();
+      expect(device.homey.app.ensureHomeyApi).toHaveBeenCalledTimes(1);
+      expect(device.getInfoMock).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -648,7 +727,9 @@ describe("Virtual Motion files", () => {
 
   test("is timed for ten minutes by default", () => {
     const defaults = Object.fromEntries(settings.map(setting => [setting.id, setting.value]));
-    expect(defaults).toEqual({ mode: "timed", duration_minutes: 10 });
+    expect(defaults).toEqual({ mode: "timed", duration_minutes: 10, after_reboot: "keep" });
+    expect(settings.find(setting => setting.id === "after_reboot").values.map(value => value.id))
+      .toEqual(["keep", "off", "on"]);
   });
 
   test("the pairing and repair pages are identical", () => {

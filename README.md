@@ -10,7 +10,7 @@ Advanced logic and state management for your Homey automations. Create smart dev
 [![Test](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapps-api.athom.com%2Fapi%2Fv1%2Fapp%2Fno.tiwas.booleantoolbox&query=%24.testVersion&label=test&color=orange)](https://homey.app/a/no.tiwas.booleantoolbox/test/)
 [![Homey](https://img.shields.io/badge/Homey-5.0+-green.svg)](https://homey.app)
 
-> **v1.10.38 test** — New **Presence+** triggers start a Flow only after one selected person, or everyone, has remained away for a chosen number of minutes; returning home cancels the pending trigger, and a later departure is re-armed even if the previous trigger call is still finishing. Circadian Light Group Collections now also report *Is paused* when a member group is paused. See the [Presence+ guide](https://tiwas.github.io/SmartComponentsToolkit/docs/presence-plus.html) and [Circadian Light Group guide](https://tiwas.github.io/SmartComponentsToolkit/docs/circadian-light-group.html).
+> **v1.10.40 test** — The new **Virtual Motion** device makes a room active without a motion sensor, for example when someone turns on the light in the garage. It follows the lights, switches and doors you choose, or is controlled with Flow cards. [Read the guide →](https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html)
 
 ---
 
@@ -53,6 +53,21 @@ Combine the same capability from two or more Homey devices into one live virtual
 | **Flow triggers** | Any value change, or numeric change above a fixed/percentage threshold |
 
 [📚 Read Composite Device guide →](https://tiwas.github.io/SmartComponentsToolkit/docs/composite-device.html)
+
+---
+
+### Virtual Motion
+
+Make a room active without a motion sensor, for example when someone turns on the light in the garage. Homey treats the device as a motion sensor in the zone it is placed in.
+
+| Feature | Description |
+|---------|-------------|
+| **Setup** | Choose lights, switches and doors to follow, then move the device to the room |
+| **Timed (default)** | Active for a chosen number of minutes after each event |
+| **Follow** | Active as long as a followed device is on or open |
+| **Flow cards** | Activate for a set time (seconds, minutes or hours), hold active, end now |
+
+[📚 Read Virtual Motion guide →](https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html)
 
 ---
 

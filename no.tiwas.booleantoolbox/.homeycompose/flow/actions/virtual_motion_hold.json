@@ -1,0 +1,49 @@
+{
+  "id": "virtual_motion_hold",
+  "title": {
+    "en": "Hold active",
+    "no": "Hold aktiv",
+    "de": "Aktiv halten",
+    "nl": "Actief houden",
+    "fr": "Maintenir actif",
+    "da": "Hold aktiv",
+    "fi": "Pidä aktiivisena",
+    "sv": "Håll aktiv",
+    "pl": "Utrzymaj aktywność",
+    "it": "Mantieni attivo",
+    "es": "Mantener activo"
+  },
+  "titleFormatted": {
+    "en": "Hold active",
+    "no": "Hold aktiv",
+    "de": "Aktiv halten",
+    "nl": "Actief houden",
+    "fr": "Maintenir actif",
+    "da": "Hold aktiv",
+    "fi": "Pidä aktiivisena",
+    "sv": "Håll aktiv",
+    "pl": "Utrzymaj aktywność",
+    "it": "Mantieni attivo",
+    "es": "Mantener activo"
+  },
+  "hint": {
+    "en": "Reports motion until the card \"End now\" is run, also after an app restart.",
+    "no": "Melder bevegelse til kortet «Avslutt nå» kjøres, også etter at appen har startet på nytt.",
+    "de": "Meldet Bewegung, bis die Karte „Jetzt beenden“ ausgeführt wird, auch nach einem Neustart der App.",
+    "nl": "Meldt beweging tot de kaart 'Nu beëindigen' wordt uitgevoerd, ook na een herstart van de app.",
+    "fr": "Signale un mouvement jusqu'à l'exécution de la carte « Terminer maintenant », même après un redémarrage de l'app.",
+    "da": "Melder bevægelse, indtil kortet \"Afslut nu\" køres, også efter en genstart af appen.",
+    "fi": "Ilmoittaa liikkeestä, kunnes kortti \"Lopeta nyt\" suoritetaan, myös sovelluksen uudelleenkäynnistyksen jälkeen.",
+    "sv": "Rapporterar rörelse tills kortet \"Avsluta nu\" körs, även efter att appen startats om.",
+    "pl": "Zgłasza ruch, dopóki nie zostanie uruchomiona karta „Zakończ teraz”, także po ponownym uruchomieniu aplikacji.",
+    "it": "Segnala movimento finché non viene eseguita la scheda \"Termina ora\", anche dopo un riavvio dell'app.",
+    "es": "Notifica movimiento hasta que se ejecute la tarjeta \"Terminar ahora\", también tras reiniciar la app."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=virtual-motion"
+    }
+  ]
+}

@@ -638,6 +638,25 @@
       "solar_event_blue_hour_evening": "Niebieska godzina (wieczór)",
       "solar_event_solar_noon": "Południe słoneczne",
       "solar_event_solar_midnight": "Północ słoneczna"
+    },
+    "virtual_motion": {
+      "title": "Wirtualny ruch",
+      "intro": "Aktywuje pomieszczenie bez czujnika ruchu. Dodaj urządzenie, a następnie przenieś je do strefy, którą ma aktywować.",
+      "sources_label": "Śledzone urządzenia",
+      "sources_help": "Włączenie światła lub przełącznika albo otwarcie drzwi aktywuje strefę. Nie wybieraj żadnego, aby używać tylko kart Flow.",
+      "filter": "Szukaj urządzenia lub pomieszczenia",
+      "loading": "Wczytywanie urządzeń…",
+      "none_found": "Brak pasujących urządzeń.",
+      "selected": "Wybrano",
+      "missing": "Nie znaleziono w Homey",
+      "mode_label": "Strefa jest aktywna",
+      "mode_timed": "Przez określony czas po każdym zdarzeniu",
+      "mode_follow": "Dopóki śledzone urządzenie jest włączone lub otwarte",
+      "mode_follow_help": "Jeśli strefa pozostaje aktywna, gdy światło jest włączone, Flow wyłączający światło przy nieaktywnej strefie nigdy się nie uruchomi.",
+      "minutes_label": "Czas aktywności (minuty)",
+      "name_label": "Nazwa",
+      "create": "Dodaj urządzenie",
+      "save": "Zapisz"
     }
   },
   "parse": {
@@ -727,5 +746,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Podaj czas większy od 0 i nie dłuższy niż 24 godziny.",
+    "name_required": "Podaj nazwę.",
+    "source_unavailable": "Wybrane urządzenie nie jest już dostępne. Zamknij tę stronę i spróbuj ponownie."
   }
 }

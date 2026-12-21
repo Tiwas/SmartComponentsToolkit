@@ -178,5 +178,9 @@
   "1.10.39": {
     "en": "State Capture Device now remembers the active colour mode when capturing both colour temperature and hue or saturation. Restoring a fresh capture applies only the colour settings for the saved mode. Colour and brightness are still set separately, so you may see a brief transition.",
     "no": "Tilstandsopptaker husker nå aktiv fargemodus når både fargetemperatur og fargetone eller metning lagres. Ved gjenoppretting av en ny tilstand brukes bare fargeinnstillingene for den lagrede modusen. Farge og lysstyrke settes fortsatt separat, så en kort overgang kan være synlig."
+  },
+  "1.10.40": {
+    "en": "New device: Virtual Motion makes a room active without a motion sensor, for example when someone turns on the light in the garage. Choose the lights, switches and doors it follows and move it to the room. The zone is active for a set time after each event (10 minutes by default), or as long as one of them is on or open. New Flow cards: Activate for a set time (seconds, minutes or hours), Hold active and End now. Guide: https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html",
+    "no": "Ny enhet: Virtuell bevegelse gjør et rom aktivt uten bevegelsessensor, for eksempel når noen slår på lyset i garasjen. Velg hvilke lys, brytere og dører den skal følge, og flytt den til rommet. Sonen er aktiv en bestemt tid etter hver hendelse (10 minutter som standard), eller så lenge en av dem er på eller åpen. Nye flow-kort: Aktiver i en bestemt tid (sekunder, minutter eller timer), Hold aktiv og Avslutt nå. Guide: https://tiwas.github.io/SmartComponentsToolkit/docs/virtual-motion.html"
   }
 }

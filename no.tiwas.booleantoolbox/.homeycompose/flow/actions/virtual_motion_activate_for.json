@@ -1,0 +1,137 @@
+{
+  "id": "virtual_motion_activate_for",
+  "title": {
+    "en": "Activate for a set time",
+    "no": "Aktiver i en bestemt tid",
+    "de": "Für eine bestimmte Zeit aktivieren",
+    "nl": "Activeer voor een bepaalde tijd",
+    "fr": "Activer pendant une durée définie",
+    "da": "Aktivér i et bestemt tidsrum",
+    "fi": "Aktivoi määräajaksi",
+    "sv": "Aktivera under en bestämd tid",
+    "pl": "Aktywuj na określony czas",
+    "it": "Attiva per un tempo determinato",
+    "es": "Activar durante un tiempo determinado"
+  },
+  "titleFormatted": {
+    "en": "Activate for [[amount]] [[unit]]",
+    "no": "Aktiver i [[amount]] [[unit]]",
+    "de": "Für [[amount]] [[unit]] aktivieren",
+    "nl": "Activeer voor [[amount]] [[unit]]",
+    "fr": "Activer pendant [[amount]] [[unit]]",
+    "da": "Aktivér i [[amount]] [[unit]]",
+    "fi": "Aktivoi [[amount]] [[unit]]",
+    "sv": "Aktivera i [[amount]] [[unit]]",
+    "pl": "Aktywuj na [[amount]] [[unit]]",
+    "it": "Attiva per [[amount]] [[unit]]",
+    "es": "Activar durante [[amount]] [[unit]]"
+  },
+  "hint": {
+    "en": "Reports motion for the chosen time and then stops by itself. The zone this device is in is active until then, so a Flow that turns off the light when the zone is inactive needs no timer. Running the card again starts the time again, but never shortens a longer time that is already running.",
+    "no": "Melder bevegelse i den valgte tiden og stopper deretter av seg selv. Sonen enheten står i, er aktiv så lenge, så en flow som slår av lyset når sonen er inaktiv, trenger ingen egen timer. Kjøres kortet på nytt, starter tiden på nytt, men en lengre tid som alt løper, blir aldri kortet ned.",
+    "de": "Meldet für die gewählte Zeit Bewegung und endet dann von selbst. So lange ist die Zone dieses Geräts aktiv, daher braucht ein Flow, der das Licht bei inaktiver Zone ausschaltet, keinen Timer. Wird die Karte erneut ausgeführt, beginnt die Zeit neu, eine längere laufende Zeit wird jedoch nie verkürzt.",
+    "nl": "Meldt beweging gedurende de gekozen tijd en stopt daarna vanzelf. Zo lang is de zone van dit apparaat actief, dus een Flow die het licht uitschakelt bij een inactieve zone heeft geen timer nodig. Als de kaart opnieuw wordt uitgevoerd, begint de tijd opnieuw, maar een langere lopende tijd wordt nooit verkort.",
+    "fr": "Signale un mouvement pendant la durée choisie, puis s'arrête tout seul. La zone de cet appareil reste active jusque-là, donc un Flow qui éteint la lumière quand la zone est inactive n'a pas besoin de minuterie. Relancer la carte redémarre la durée, sans jamais raccourcir une durée plus longue déjà en cours.",
+    "da": "Melder bevægelse i det valgte tidsrum og stopper derefter af sig selv. Zonen, enheden er i, er aktiv så længe, så et flow, der slukker lyset, når zonen er inaktiv, behøver ingen timer. Køres kortet igen, starter tiden forfra, men en længere tid, der allerede løber, forkortes aldrig.",
+    "fi": "Ilmoittaa liikkeestä valitun ajan ja lopettaa sitten itsestään. Laitteen alue on aktiivinen siihen asti, joten Flow, joka sammuttaa valon alueen ollessa epäaktiivinen, ei tarvitse ajastinta. Kortin suorittaminen uudelleen aloittaa ajan alusta, mutta ei koskaan lyhennä pidempää käynnissä olevaa aikaa.",
+    "sv": "Rapporterar rörelse under den valda tiden och slutar sedan av sig själv. Zonen som enheten finns i är aktiv så länge, så ett flow som släcker lampan när zonen är inaktiv behöver ingen timer. Körs kortet igen startar tiden om, men en längre tid som redan löper förkortas aldrig.",
+    "pl": "Zgłasza ruch przez wybrany czas, a potem samo się kończy. Do tego momentu strefa tego urządzenia jest aktywna, więc Flow, który wyłącza światło, gdy strefa jest nieaktywna, nie potrzebuje minutnika. Ponowne uruchomienie karty zaczyna czas od nowa, ale nigdy nie skraca dłuższego trwającego czasu.",
+    "it": "Segnala movimento per il tempo scelto e poi si ferma da solo. Fino ad allora la zona di questo dispositivo è attiva, quindi un Flow che spegne la luce quando la zona è inattiva non ha bisogno di un timer. Eseguire di nuovo la scheda fa ripartire il tempo, ma non accorcia mai un tempo più lungo già in corso.",
+    "es": "Notifica movimiento durante el tiempo elegido y luego se detiene solo. Hasta entonces la zona de este dispositivo está activa, por lo que un Flow que apaga la luz cuando la zona está inactiva no necesita temporizador. Al ejecutar la tarjeta de nuevo el tiempo se reinicia, pero nunca acorta un tiempo más largo ya en curso."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=virtual-motion"
+    },
+    {
+      "type": "number",
+      "name": "amount",
+      "title": {
+        "en": "Time",
+        "no": "Tid",
+        "de": "Zeit",
+        "nl": "Tijd",
+        "fr": "Durée",
+        "da": "Tid",
+        "fi": "Aika",
+        "sv": "Tid",
+        "pl": "Czas",
+        "it": "Tempo",
+        "es": "Tiempo"
+      },
+      "min": 1,
+      "max": 86400,
+      "step": 1,
+      "value": 10
+    },
+    {
+      "type": "dropdown",
+      "name": "unit",
+      "title": {
+        "en": "Unit",
+        "no": "Enhet",
+        "de": "Einheit",
+        "nl": "Eenheid",
+        "fr": "Unité",
+        "da": "Enhed",
+        "fi": "Yksikkö",
+        "sv": "Enhet",
+        "pl": "Jednostka",
+        "it": "Unità",
+        "es": "Unidad"
+      },
+      "values": [
+        {
+          "id": "seconds",
+          "label": {
+            "en": "seconds",
+            "no": "sekunder",
+            "de": "Sekunden",
+            "nl": "seconden",
+            "fr": "secondes",
+            "da": "sekunder",
+            "fi": "sekunniksi",
+            "sv": "sekunder",
+            "pl": "s",
+            "it": "secondi",
+            "es": "segundos"
+          }
+        },
+        {
+          "id": "minutes",
+          "label": {
+            "en": "minutes",
+            "no": "minutter",
+            "de": "Minuten",
+            "nl": "minuten",
+            "fr": "minutes",
+            "da": "minutter",
+            "fi": "minuutiksi",
+            "sv": "minuter",
+            "pl": "min",
+            "it": "minuti",
+            "es": "minutos"
+          }
+        },
+        {
+          "id": "hours",
+          "label": {
+            "en": "hours",
+            "no": "timer",
+            "de": "Stunden",
+            "nl": "uur",
+            "fr": "heures",
+            "da": "timer",
+            "fi": "tunniksi",
+            "sv": "timmar",
+            "pl": "godz.",
+            "it": "ore",
+            "es": "horas"
+          }
+        }
+      ]
+    }
+  ]
+}

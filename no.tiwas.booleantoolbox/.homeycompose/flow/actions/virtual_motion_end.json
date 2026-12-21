@@ -1,0 +1,49 @@
+{
+  "id": "virtual_motion_end",
+  "title": {
+    "en": "End now",
+    "no": "Avslutt nå",
+    "de": "Jetzt beenden",
+    "nl": "Nu beëindigen",
+    "fr": "Terminer maintenant",
+    "da": "Afslut nu",
+    "fi": "Lopeta nyt",
+    "sv": "Avsluta nu",
+    "pl": "Zakończ teraz",
+    "it": "Termina ora",
+    "es": "Terminar ahora"
+  },
+  "titleFormatted": {
+    "en": "End now",
+    "no": "Avslutt nå",
+    "de": "Jetzt beenden",
+    "nl": "Nu beëindigen",
+    "fr": "Terminer maintenant",
+    "da": "Afslut nu",
+    "fi": "Lopeta nyt",
+    "sv": "Avsluta nu",
+    "pl": "Zakończ teraz",
+    "it": "Termina ora",
+    "es": "Terminar ahora"
+  },
+  "hint": {
+    "en": "Stops reporting motion and clears both the time and the hold. The zone stays active if another sensor in it still reports motion.",
+    "no": "Slutter å melde bevegelse og nullstiller både tiden og holdet. Sonen er fortsatt aktiv hvis en annen sensor i den melder bevegelse.",
+    "de": "Beendet die Bewegungsmeldung und löscht Zeit und Halten. Die Zone bleibt aktiv, wenn ein anderer Sensor darin noch Bewegung meldet.",
+    "nl": "Stopt met beweging melden en wist zowel de tijd als het vasthouden. De zone blijft actief als een andere sensor daarin nog beweging meldt.",
+    "fr": "Arrête de signaler un mouvement et efface la durée et le maintien. La zone reste active si un autre capteur y signale encore un mouvement.",
+    "da": "Stopper med at melde bevægelse og nulstiller både tiden og holdet. Zonen er stadig aktiv, hvis en anden sensor i den melder bevægelse.",
+    "fi": "Lopettaa liikkeen ilmoittamisen ja nollaa sekä ajan että pidon. Alue pysyy aktiivisena, jos toinen sen tunnistin ilmoittaa yhä liikkeestä.",
+    "sv": "Slutar rapportera rörelse och nollställer både tiden och hållningen. Zonen är fortfarande aktiv om en annan sensor i den rapporterar rörelse.",
+    "pl": "Kończy zgłaszanie ruchu i kasuje zarówno czas, jak i utrzymanie. Strefa pozostaje aktywna, jeśli inny czujnik w niej nadal zgłasza ruch.",
+    "it": "Smette di segnalare movimento e azzera sia il tempo sia il mantenimento. La zona resta attiva se un altro sensore al suo interno segnala ancora movimento.",
+    "es": "Deja de notificar movimiento y borra tanto el tiempo como el mantenimiento. La zona sigue activa si otro sensor en ella aún notifica movimiento."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=virtual-motion"
+    }
+  ]
+}

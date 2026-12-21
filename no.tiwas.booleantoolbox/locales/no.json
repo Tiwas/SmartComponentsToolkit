@@ -652,6 +652,25 @@
       "solar_event_blue_hour_evening": "Blå time (kveld)",
       "solar_event_solar_noon": "Soltid middag",
       "solar_event_solar_midnight": "Soltid midnatt"
+    },
+    "virtual_motion": {
+      "title": "Virtuell bevegelse",
+      "intro": "Gjør et rom aktivt uten bevegelsessensor. Legg til enheten, og flytt den deretter til sonen den skal aktivere.",
+      "sources_label": "Enheter som skal følges",
+      "sources_help": "Når et lys eller en bryter slås på, eller en dør åpnes, blir sonen aktiv. Velg ingen for å bruke bare flow-kort.",
+      "filter": "Søk etter enhet eller rom",
+      "loading": "Laster enheter…",
+      "none_found": "Ingen enheter passer.",
+      "selected": "Valgt",
+      "missing": "Finnes ikke i Homey",
+      "mode_label": "Sonen er aktiv",
+      "mode_timed": "En bestemt tid etter hver hendelse",
+      "mode_follow": "Så lenge en fulgt enhet er på eller åpen",
+      "mode_follow_help": "Hvis sonen er aktiv så lenge lyset er på, vil en flow som slår av lyset når sonen er inaktiv, aldri kjøre.",
+      "minutes_label": "Aktiv tid (minutter)",
+      "name_label": "Navn",
+      "create": "Legg til enhet",
+      "save": "Lagre"
     }
   },
   "parse": {
@@ -776,5 +795,10 @@
     "budget": "Pågår fortsatt etter {seconds} sekunder. Flowen gikk videre, og resten fortsetter i bakgrunnen.",
     "deleted": "Gruppen er slettet.",
     "group_failed": "ble ikke ferdig."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Oppgi en tid over 0 og høyst 24 timer.",
+    "name_required": "Oppgi et navn.",
+    "source_unavailable": "En valgt enhet er ikke lenger tilgjengelig. Lukk siden og prøv på nytt."
   }
 }

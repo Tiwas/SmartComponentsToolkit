@@ -638,6 +638,25 @@
       "solar_event_blue_hour_evening": "Heure bleue (soir)",
       "solar_event_solar_noon": "Midi solaire",
       "solar_event_solar_midnight": "Minuit solaire"
+    },
+    "virtual_motion": {
+      "title": "Mouvement virtuel",
+      "intro": "Rend une pièce active sans détecteur de mouvement. Ajoutez l'appareil, puis déplacez-le dans la zone qu'il doit activer.",
+      "sources_label": "Appareils à suivre",
+      "sources_help": "Allumer une lumière ou un interrupteur, ou ouvrir une porte, active la zone. N'en choisissez aucun pour n'utiliser que les cartes Flow.",
+      "filter": "Rechercher un appareil ou une pièce",
+      "loading": "Chargement des appareils…",
+      "none_found": "Aucun appareil correspondant.",
+      "selected": "Sélectionnés",
+      "missing": "Introuvable dans Homey",
+      "mode_label": "La zone est active",
+      "mode_timed": "Pendant une durée fixe après chaque événement",
+      "mode_follow": "Tant qu'un appareil suivi est allumé ou ouvert",
+      "mode_follow_help": "Si la zone reste active tant qu'une lumière est allumée, un Flow qui l'éteint quand la zone est inactive ne s'exécutera jamais.",
+      "minutes_label": "Durée d'activité (minutes)",
+      "name_label": "Nom",
+      "create": "Ajouter l'appareil",
+      "save": "Enregistrer"
     }
   },
   "parse": {
@@ -727,5 +746,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Saisissez une durée supérieure à 0 et de 24 heures au plus.",
+    "name_required": "Saisissez un nom.",
+    "source_unavailable": "Un appareil sélectionné n'est plus disponible. Fermez cette page et réessayez."
   }
 }

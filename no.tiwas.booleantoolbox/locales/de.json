@@ -652,6 +652,25 @@
       "solar_event_blue_hour_evening": "Blaue Stunde (Abend)",
       "solar_event_solar_noon": "Sonnenmittag",
       "solar_event_solar_midnight": "Sonnenmitternacht"
+    },
+    "virtual_motion": {
+      "title": "Virtuelle Bewegung",
+      "intro": "Macht einen Raum ohne Bewegungsmelder aktiv. Füge das Gerät hinzu und verschiebe es dann in die Zone, die es aktivieren soll.",
+      "sources_label": "Zu verfolgende Geräte",
+      "sources_help": "Das Einschalten eines Lichts oder Schalters oder das Öffnen einer Tür aktiviert die Zone. Wähle keine, um nur Flow-Karten zu verwenden.",
+      "filter": "Nach Gerät oder Raum suchen",
+      "loading": "Geräte werden geladen…",
+      "none_found": "Keine passenden Geräte.",
+      "selected": "Ausgewählt",
+      "missing": "In Homey nicht gefunden",
+      "mode_label": "Zone ist aktiv",
+      "mode_timed": "Für eine feste Zeit nach jedem Ereignis",
+      "mode_follow": "Solange ein verfolgtes Gerät eingeschaltet oder offen ist",
+      "mode_follow_help": "Bleibt die Zone aktiv, solange ein Licht an ist, wird ein Flow, der das Licht bei inaktiver Zone ausschaltet, nie ausgeführt.",
+      "minutes_label": "Aktive Zeit (Minuten)",
+      "name_label": "Name",
+      "create": "Gerät hinzufügen",
+      "save": "Speichern"
     }
   },
   "parse": {
@@ -741,5 +760,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Gib eine Zeit über 0 und höchstens 24 Stunden ein.",
+    "name_required": "Gib einen Namen ein.",
+    "source_unavailable": "Ein ausgewähltes Gerät ist nicht mehr verfügbar. Schließe diese Seite und versuche es erneut."
   }
 }

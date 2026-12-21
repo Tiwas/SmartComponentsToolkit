@@ -651,6 +651,25 @@
       "solar_event_blue_hour_evening": "Blue hour (evening)",
       "solar_event_solar_noon": "Solar noon",
       "solar_event_solar_midnight": "Solar midnight"
+    },
+    "virtual_motion": {
+      "title": "Virtual Motion",
+      "intro": "Makes a room active without a motion sensor. Add the device, then move it to the zone it should activate.",
+      "sources_label": "Devices to follow",
+      "sources_help": "Turning on a light or switch, or opening a door, activates the zone. Choose none to use Flow cards only.",
+      "filter": "Search by device or room",
+      "loading": "Loading devices…",
+      "none_found": "No matching devices.",
+      "selected": "Selected",
+      "missing": "Not found in Homey",
+      "mode_label": "Zone is active",
+      "mode_timed": "For a set time after each event",
+      "mode_follow": "As long as a followed device is on or open",
+      "mode_follow_help": "If the zone stays active while a light is on, a Flow that turns the light off when the zone is inactive will never run.",
+      "minutes_label": "Active time (minutes)",
+      "name_label": "Name",
+      "create": "Add device",
+      "save": "Save"
     }
   },
   "parse": {
@@ -775,5 +794,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Enter a time above 0 and at most 24 hours.",
+    "name_required": "Enter a name.",
+    "source_unavailable": "A selected device is no longer available. Close this page and try again."
   }
 }

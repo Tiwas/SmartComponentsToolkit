@@ -293,7 +293,6 @@ module.exports = class CompositeDeviceDriver extends Homey.Driver {
       return {
         name,
         class: "sensor",
-        icon: "/icon.svg",
         data: {
           id: `composite-device-${Date.now()}-${Math.random().toString(16).slice(2)}`,
         },

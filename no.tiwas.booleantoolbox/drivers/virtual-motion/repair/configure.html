@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      box-sizing: border-box;
+      color: #222;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    *, *::before, *::after { box-sizing: inherit; }
+    [hidden] { display: none !important; }
+    .intro { color: #666; line-height: 1.45; margin: 0 0 20px; }
+    .field { margin-bottom: 18px; }
+    .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+    select, input[type="text"], input[type="search"], input[type="number"] {
+      background: #fff;
+      border: 1px solid #d5d7db;
+      border-radius: 8px;
+      font: inherit;
+      padding: 11px 12px;
+      width: 100%;
+    }
+    select:focus, input:focus {
+      border-color: #18a558;
+      box-shadow: 0 0 0 3px rgba(24, 165, 88, .15);
+      outline: none;
+    }
+    .help { color: #666; font-size: 12px; line-height: 1.4; margin-top: 6px; }
+    .device-list {
+      border: 1px solid #e1e3e6;
+      border-radius: 10px;
+      margin-top: 8px;
+      max-height: 280px;
+      min-height: 72px;
+      overflow-y: auto;
+    }
+    .device-item {
+      align-items: center;
+      border-bottom: 1px solid #eceef0;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+    }
+    .device-item:last-child { border-bottom: 0; }
+    .device-item input { flex: none; height: 20px; margin: 0; width: 20px; }
+    .device-name { display: block; font-size: 15px; overflow-wrap: anywhere; }
+    .device-meta { color: #666; display: block; font-size: 12px; margin-top: 2px; }
+    .device-meta.missing { color: #b3261e; }
+    .empty { color: #666; margin: 0; padding: 22px 12px; text-align: center; }
+    #submit {
+      background: #13804a;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 14px 20px;
+      width: 100%;
+    }
+    #submit:disabled { background: #6f7a74; cursor: default; }
+  </style>
+</head>
+<body>
+  <p class="intro" data-i18n="pair.virtual_motion.intro" data-pair-only hidden></p>
+
+  <div class="field">
+    <label class="field-label" for="filter" data-i18n="pair.virtual_motion.sources_label"></label>
+    <input id="filter" type="search" autocomplete="off">
+    <div id="device-list" class="device-list"></div>
+    <div id="selected-count" class="help" aria-live="polite"></div>
+    <div class="help" data-i18n="pair.virtual_motion.sources_help"></div>
+  </div>
+
+  <div class="field" data-pair-only hidden>
+    <label class="field-label" for="mode" data-i18n="pair.virtual_motion.mode_label"></label>
+    <select id="mode">
+      <option value="timed" data-i18n="pair.virtual_motion.mode_timed"></option>
+      <option value="follow" data-i18n="pair.virtual_motion.mode_follow"></option>
+    </select>
+    <div id="mode-help" class="help" data-i18n="pair.virtual_motion.mode_follow_help" hidden></div>
+  </div>
+
+  <div id="minutes-field" class="field" data-pair-only hidden>
+    <label class="field-label" for="minutes" data-i18n="pair.virtual_motion.minutes_label"></label>
+    <input id="minutes" type="number" inputmode="numeric" min="1" max="1440" step="1" value="10">
+  </div>
+
+  <div class="field" data-pair-only hidden>
+    <label class="field-label" for="name" data-i18n="pair.virtual_motion.name_label"></label>
+    <input id="name" type="text" autocomplete="off">
+  </div>
+
+  <button id="submit" type="button" disabled></button>
+
+  <script>
+  // This page is used for both pairing and repair. Keep the copies in pair/
+  // and repair/ identical.
+  (function () {
+    "use strict";
+
+    const element = id => document.getElementById(id);
+    const t = key => Homey.__(key) || key;
+    const selected = new Set();
+    let candidates = [];
+    let repair = false;
+
+    function createRow(candidate) {
+      const row = document.createElement("label");
+      row.className = "device-item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = selected.has(candidate.key);
+      checkbox.addEventListener("change", function () {
+        if (checkbox.checked) selected.add(candidate.key);
+        else selected.delete(candidate.key);
+        renderCount();
+      });
+
+      const text = document.createElement("span");
+      const name = document.createElement("span");
+      name.className = "device-name";
+      name.textContent = candidate.name;
+      const meta = document.createElement("span");
+      meta.className = candidate.missing ? "device-meta missing" : "device-meta";
+      meta.textContent = candidate.missing
+        ? t("pair.virtual_motion.missing")
+        : candidate.zoneName;
+      text.append(name, meta);
+      row.append(checkbox, text);
+      return row;
+    }
+
+    function showMessage(text) {
+      const message = document.createElement("p");
+      message.className = "empty";
+      message.textContent = text;
+      element("device-list").replaceChildren(message);
+    }
+
+    function renderCount() {
+      element("selected-count").textContent = `${t("pair.virtual_motion.selected")}: ${selected.size}`;
+    }
+
+    function renderList() {
+      const query = element("filter").value.trim().toLowerCase();
+      const rows = candidates
+        .filter(item => `${item.name} ${item.zoneName}`.toLowerCase().includes(query))
+        .map(createRow);
+      if (rows.length === 0) showMessage(t("pair.virtual_motion.none_found"));
+      else element("device-list").replaceChildren(...rows);
+    }
+
+    function renderMode() {
+      const follow = element("mode").value === "follow";
+      element("mode-help").hidden = !follow;
+      element("minutes-field").hidden = repair || follow;
+    }
+
+    async function submit() {
+      element("submit").disabled = true;
+      try {
+        if (repair) {
+          await Homey.emit("save_sources", { selected: [...selected] });
+        } else {
+          const device = await Homey.emit("create_device", {
+            name: element("name").value,
+            mode: element("mode").value,
+            minutes: element("minutes").value,
+            selected: [...selected],
+          });
+          await Homey.createDevice(device);
+        }
+        Homey.done();
+      } catch (error) {
+        Homey.alert(error.message || String(error));
+        element("submit").disabled = false;
+      }
+    }
+
+    async function initialize() {
+      document.querySelectorAll("[data-i18n]").forEach(node => {
+        node.textContent = t(node.dataset.i18n);
+      });
+      Homey.setTitle(t("pair.virtual_motion.title"));
+      element("filter").placeholder = t("pair.virtual_motion.filter");
+      element("name").value = t("pair.virtual_motion.title");
+      element("submit").textContent = t("pair.virtual_motion.create");
+      showMessage(t("pair.virtual_motion.loading"));
+
+      try {
+        const state = await Homey.emit("get_state");
+        repair = state.repair;
+        candidates = state.candidates;
+        state.selected.forEach(key => selected.add(key));
+      } catch (error) {
+        showMessage(error.message || String(error));
+        Homey.alert(error.message || String(error));
+        return;
+      }
+
+      document.querySelectorAll("[data-pair-only]").forEach(node => { node.hidden = repair; });
+      element("submit").textContent = t(repair ? "pair.virtual_motion.save" : "pair.virtual_motion.create");
+      element("filter").addEventListener("input", renderList);
+      element("mode").addEventListener("change", renderMode);
+      element("submit").addEventListener("click", submit);
+      renderList();
+      renderCount();
+      renderMode();
+      element("submit").disabled = false;
+    }
+
+    function waitForHomey() {
+      if (typeof Homey === "undefined" || typeof Homey.emit !== "function") {
+        setTimeout(waitForHomey, 100);
+        return;
+      }
+      initialize();
+    }
+
+    waitForHomey();
+  }());
+  </script>
+</body>
+</html>

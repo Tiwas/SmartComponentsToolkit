@@ -638,6 +638,25 @@
       "solar_event_blue_hour_evening": "Blå timmen (kväll)",
       "solar_event_solar_noon": "Soltids middag",
       "solar_event_solar_midnight": "Soltids midnatt"
+    },
+    "virtual_motion": {
+      "title": "Virtuell rörelse",
+      "intro": "Gör ett rum aktivt utan rörelsesensor. Lägg till enheten och flytta den sedan till zonen den ska aktivera.",
+      "sources_label": "Enheter att följa",
+      "sources_help": "När en lampa eller brytare slås på, eller en dörr öppnas, blir zonen aktiv. Välj ingen för att bara använda Flow-kort.",
+      "filter": "Sök efter enhet eller rum",
+      "loading": "Läser in enheter…",
+      "none_found": "Inga matchande enheter.",
+      "selected": "Valda",
+      "missing": "Finns inte i Homey",
+      "mode_label": "Zonen är aktiv",
+      "mode_timed": "En bestämd tid efter varje händelse",
+      "mode_follow": "Så länge en följd enhet är på eller öppen",
+      "mode_follow_help": "Om zonen är aktiv så länge lampan är tänd körs aldrig ett Flow som släcker lampan när zonen är inaktiv.",
+      "minutes_label": "Aktiv tid (minuter)",
+      "name_label": "Namn",
+      "create": "Lägg till enhet",
+      "save": "Spara"
     }
   },
   "parse": {
@@ -727,5 +746,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Ange en tid över 0 och högst 24 timmar.",
+    "name_required": "Ange ett namn.",
+    "source_unavailable": "En vald enhet är inte längre tillgänglig. Stäng sidan och försök igen."
   }
 }

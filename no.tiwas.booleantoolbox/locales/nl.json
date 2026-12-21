@@ -638,6 +638,25 @@
       "solar_event_blue_hour_evening": "Blauwe uur (avond)",
       "solar_event_solar_noon": "Zonnemiddag",
       "solar_event_solar_midnight": "Zonnemiddernacht"
+    },
+    "virtual_motion": {
+      "title": "Virtuele beweging",
+      "intro": "Maakt een kamer actief zonder bewegingssensor. Voeg het apparaat toe en verplaats het daarna naar de zone die het moet activeren.",
+      "sources_label": "Te volgen apparaten",
+      "sources_help": "Een lamp of schakelaar inschakelen, of een deur openen, activeert de zone. Kies er geen om alleen Flow-kaarten te gebruiken.",
+      "filter": "Zoek op apparaat of kamer",
+      "loading": "Apparaten laden…",
+      "none_found": "Geen passende apparaten.",
+      "selected": "Geselecteerd",
+      "missing": "Niet gevonden in Homey",
+      "mode_label": "Zone is actief",
+      "mode_timed": "Een vaste tijd na elke gebeurtenis",
+      "mode_follow": "Zolang een gevolgd apparaat aan of open is",
+      "mode_follow_help": "Als de zone actief blijft zolang een lamp aan is, wordt een Flow die de lamp uitschakelt bij een inactieve zone nooit uitgevoerd.",
+      "minutes_label": "Actieve tijd (minuten)",
+      "name_label": "Naam",
+      "create": "Apparaat toevoegen",
+      "save": "Opslaan"
     }
   },
   "parse": {
@@ -727,5 +746,10 @@
     "budget": "Still running after {seconds} seconds. The Flow continued and the rest goes on in the background.",
     "deleted": "The group has been deleted.",
     "group_failed": "did not finish."
+  },
+  "virtual_motion": {
+    "invalid_minutes": "Voer een tijd boven 0 en maximaal 24 uur in.",
+    "name_required": "Voer een naam in.",
+    "source_unavailable": "Een geselecteerd apparaat is niet meer beschikbaar. Sluit deze pagina en probeer het opnieuw."
   }
 }

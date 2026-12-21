@@ -19,6 +19,34 @@ afterEach(() => {
 });
 
 describe('CapturedStateManager named state import/export', () => {
+  test('captures the active light mode when both temperature and color values are selected', async () => {
+    const manager = createManager();
+    const api = { devices: { getDevice: jest.fn().mockResolvedValue({
+      capabilitiesObj: {
+        light_temperature: { value: 0.35, setable: true },
+        light_hue: { value: 0.65, setable: true },
+        light_saturation: { value: 0.8, setable: true },
+        light_mode: { value: 'temperature', setable: false },
+      },
+    }) } };
+
+    const result = await manager.captureState('capture-device', 'Before motion', {
+      items: [{
+        device_id: 'light-1',
+        device_name: 'Lamp',
+        zone_name: 'Living room',
+        capabilities: ['light_temperature', 'light_hue', 'light_saturation'],
+      }],
+    }, api);
+
+    expect(result.state.zones['Living room'].items[0].capabilities).toEqual([
+      { capability: 'light_temperature', value: 0.35 },
+      { capability: 'light_hue', value: 0.65 },
+      { capability: 'light_saturation', value: 0.8 },
+      { capability: 'light_mode', value: 'temperature' },
+    ]);
+  });
+
   test.each([
     ['hierarchical', {
       captured_at: '2026-09-05T00:00:00.000Z',

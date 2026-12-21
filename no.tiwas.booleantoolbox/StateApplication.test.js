@@ -184,6 +184,38 @@ describe('StateCaptureDevice application result', () => {
     expect(flow.cards.get('capture_error_scd').trigger).toHaveBeenCalledTimes(1);
   });
 
+  test.each([
+    ['temperature', 'light_temperature', 0.35],
+    ['color', 'light_hue', 0.65],
+  ])('restores only the captured %s light mode', async (mode, expectedCapability, expectedValue) => {
+    const setCapabilityValue = jest.fn().mockResolvedValue(undefined);
+    const api = { devices: { getDevice: jest.fn().mockResolvedValue({
+      capabilitiesObj: {
+        light_temperature: { setable: true },
+        light_hue: { setable: true },
+        light_mode: { setable: false },
+      },
+      setCapabilityValue,
+    }) } };
+    const state = { config: { default_delay: 0 }, zones: {
+      Home: { items: [{
+        id: 'light',
+        name: 'Light',
+        capabilities: [
+          { capability: 'light_temperature', value: 0.35 },
+          { capability: 'light_hue', value: 0.65 },
+          { capability: 'light_mode', value: mode },
+        ],
+      }] },
+    } };
+    const { device } = createCaptureDevice(api, state);
+
+    await expect(device._executeApply(state)).resolves.toEqual({ success: true, errors: [] });
+
+    expect(setCapabilityValue).toHaveBeenCalledTimes(1);
+    expect(setCapabilityValue).toHaveBeenCalledWith(expectedCapability, expectedValue);
+  });
+
   test('serializes concurrent pop-and-apply actions so each removes the state it applied', async () => {
     const { device } = createCaptureDevice({}, { id: 'first' });
     const secondState = { id: 'second' };

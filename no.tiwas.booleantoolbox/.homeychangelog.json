@@ -174,5 +174,9 @@
   "1.10.38": {
     "en": "New Presence+ triggers wait until one selected person, or everyone, has remained away for a chosen number of minutes; returning home cancels the timer, and a later departure is re-armed even if the previous trigger call is still finishing. Circadian Light Group Collection: Is paused now also detects paused member groups, so Resume is no longer skipped. Guide: https://tiwas.github.io/SmartComponentsToolkit/docs/presence-plus.html",
     "no": "Nye Presence+-triggere venter til én valgt person, eller alle, har vært borte i et valgt antall minutter; en hjemkomst avbryter timeren, og en senere avreise armeres på nytt selv om forrige triggerkall fortsatt avsluttes. Døgnrytme-lyssamling: Er pauset oppdager nå også pausede medlemsgrupper, slik at Resume ikke hoppes over. Guide: https://tiwas.github.io/SmartComponentsToolkit/docs/presence-plus.html"
+  },
+  "1.10.39": {
+    "en": "State Capture Device now remembers the active colour mode when capturing both colour temperature and hue or saturation. Restoring a fresh capture applies only the colour settings for the saved mode. Colour and brightness are still set separately, so you may see a brief transition.",
+    "no": "Tilstandsopptaker husker nå aktiv fargemodus når både fargetemperatur og fargetone eller metning lagres. Ved gjenoppretting av en ny tilstand brukes bare fargeinnstillingene for den lagrede modusen. Farge og lysstyrke settes fortsatt separat, så en kort overgang kan være synlig."
   }
 }

@@ -6,6 +6,11 @@ All notable changes to Smart (Components) Toolkit for Homey will be documented i
 
 ---
 
+## [1.10.39] - November 2026 (Test channel)
+
+### Fixed
+- State Capture Device now preserves the active colour mode when a snapshot contains both colour temperature and hue/saturation. Restoring the snapshot no longer replays stale values from the inactive mode or leaves a colour light in the wrong mode.
+
 ## [1.10.38] - October 2026 (Test channel)
 
 ### Added

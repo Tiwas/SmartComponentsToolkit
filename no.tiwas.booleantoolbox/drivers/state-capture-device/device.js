@@ -146,6 +146,25 @@ class StateCaptureDevice extends Homey.Device {
                 capsToSet = Object.entries(item.capabilities).map(([k, v]) => ({ capability: k, value: v }));
             }
 
+            // Colour lights retain values for temperature as well as hue and
+            // saturation. Only restore values belonging to the mode that was
+            // active when the state was captured; applying both modes makes a
+            // light visibly cycle through stale colours and can leave it in the
+            // wrong final mode.
+            const capturedLightMode = capsToSet.find((capEntry) => (
+                (capEntry.capability || capEntry.id) === 'light_mode'
+            ))?.value;
+            if (capturedLightMode === 'temperature') {
+                capsToSet = capsToSet.filter((capEntry) => {
+                    const capId = capEntry.capability || capEntry.id;
+                    return capId !== 'light_hue' && capId !== 'light_saturation';
+                });
+            } else if (capturedLightMode === 'color') {
+                capsToSet = capsToSet.filter((capEntry) => (
+                    (capEntry.capability || capEntry.id) !== 'light_temperature'
+                ));
+            }
+
             if (capsToSet.length === 0) {
                 const error = 'No capability values to apply';
                 this.debug(`Skipping item ${item.name}: ${error}`);
@@ -161,6 +180,10 @@ class StateCaptureDevice extends Homey.Device {
                 if (apiDevice.capabilitiesObj && apiDevice.capabilitiesObj[capId]) {
                     if (apiDevice.capabilitiesObj[capId].setable) {
                         validCaps.push(capEntry);
+                    } else if (capId === 'light_mode') {
+                        // Many light drivers expose light_mode as read-only. It
+                        // still tells us which captured colour values are active.
+                        this.debug(`Using ${item.name} (${capId}) as capture context`);
                     } else {
                         this.debug(`Skipping ${item.name} (${capId}): Capability is read-only`);
                         errors.push({ device: item.name, capability: capId, error: 'Capability is read-only' });

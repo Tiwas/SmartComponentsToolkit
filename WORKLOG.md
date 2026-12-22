@@ -40,6 +40,11 @@
 - v1.10.40 was uploaded as build 69 (918 files) and moved to Test. The public Apps API reports test v1.10.40 and live v1.10.38. It was not submitted for certification.
 - Installed on the user's Homey: the app is running and all 12 devices are available. A hold stayed active through the installation although the restart setting was *Off*, so an update does not count as a restart.
 
+### Afterwards
+- The pull request was merged into `main` by rebase, so v1.10.39 stays a separate commit. The six changed web pages on GitHub Pages match `main`.
+- The test device "TEST Virtuell bevegelse" was deleted on the user's request after checking that no Flows used it. The app still runs, and its 11 remaining devices are available.
+- The developer portal reported 151 installations, 31 of them with paired devices, and 99 devices in all. 7 of them are Composite Devices, so at most 7 devices can lose the removed icon with v1.10.40.
+
 ## 2026-12-21 — Investigation: activating a zone from Flows or other devices
 
 ### Requested
